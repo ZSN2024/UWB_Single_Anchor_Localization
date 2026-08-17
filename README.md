@@ -2,9 +2,9 @@
 
 **Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots**
 
-This repository contains the official MATLAB implementation of the above paper (submitted to *The International Journal of Robotics Research*, IJRR). It provides the complete codebase for the positioning models, the six proposed algorithms, the simulation framework, and the real-world (UAV / UGV) experimental data processing pipeline.
+This repository contains the official MATLAB implementation of the above paper (submitted to *The International Journal of Robotics Research*, IJRR). It provides the codebase for the positioning models, the proposed algorithms, and the simulation / experiment code of the paper.
 
-> 本仓库为论文《Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots》的配套代码，包含全部定位模型、算法、仿真与实测数据处理代码。
+> 本仓库为论文《Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots》的配套代码，包含全部定位模型、算法与仿真/实验代码。
 
 ---
 
@@ -87,14 +87,9 @@ The `*_measurement_Simulation.m` scripts generate the noisy measurement `.mat` f
 - `experiment_9D1_{Circle,Squar,Triangular}_measurement_Simulation.m` → `measurement_simulation_data_9D1_*.mat`
 - `experiment_9E_{Vertical_Circle,Inclined_Squar,Horizontal_Triangular}_measurement_Simulation.m` → `measurement_simulation_data_9E_*.mat`
 
-### Real-world experiments (Section 9 of the paper)
+### Experiment-related code & real data / 实验相关代码与实测数据
 
-Real data collected indoors with a UWB anchor (equilateral triangular planar array), a UAV, a remote-controlled vehicle, and a motion-capture system for ground truth.
-
-- UGV horizontal motion (known height) → `measurement_data_car.mat` → results `Car_results.mat` (`movie.m` renders the animation)
-- UAV 3D motion → `measurement_data_UAV.mat` → results `UAV_results.mat`
-
-The plotting/analysis functions `fun_exp_plot.m` (2D, known height) and `fun_exp_plot_3D.m` (3D) support both simulation (`isreal=0`) and real-data (`isreal=1`) modes and reproduce the trajectory + position/distance/azimuth/elevation error figures of the paper.
+The repository mainly contains the **simulation** code of the paper (Section 8), together with the real measured data collected in the paper's real-world experiments (Section 9): `measurement_data_car.mat` / `Car_results.mat` (UGV horizontal motion) and `measurement_data_UAV.mat` / `UAV_results.mat` (UAV 3D motion). The plotting/analysis functions `fun_exp_plot.m` (2D, known height) and `fun_exp_plot_3D.m` (3D) support both simulation (`isreal=0`) and real-data (`isreal=1`) processing modes and can reproduce the trajectory + position/distance/azimuth/elevation error figures used in the paper.
 
 ### Plotting utilities
 
