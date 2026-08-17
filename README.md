@@ -144,19 +144,9 @@ In general, geometric methods are fast but limited to regular arrays; linearizat
 
 ## 7. Citation / 引用
 
-If you use this code in your research, please cite the paper:
+The paper is currently **under review** at *The International Journal of Robotics Research (IJRR)*. Please check back here for citation details once it is published.
 
-> S. Zhang, L. Chen, H. Zhang, R. Xu, and B. Yang, "Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots," *The International Journal of Robotics Research (IJRR)*, 2026. DOI: 10.1177/ToBeAssigned (under review).
-
-```bibtex
-@article{zhang2026singleanchor,
-  title   = {Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots},
-  author  = {Zhang, Shuning and Chen, Liangming and Zhang, Hong and Xu, Renjing and Yang, Bo},
-  journal = {The International Journal of Robotics Research},
-  year    = {2026},
-  note    = {Under review}
-}
-```
+If you use this code in your research, please cite the paper once it is available.
 
 ---
 
