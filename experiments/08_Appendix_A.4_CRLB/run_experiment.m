@@ -1,0 +1,14 @@
+function run_experiment
+root = fileparts(mfilename('fullpath'));
+output = fullfile(root,'output');
+if ~isfolder(output), mkdir(output); end
+previousPath = path;
+restorePath = onCleanup(@()path(previousPath));
+addpath(fullfile(root,'code'),'-begin');
+diary(fullfile(output,'run.log'));
+stopDiary = onCleanup(@()diary('off'));
+fprintf('MATLAB %s\n',version);
+started = tic;
+diagnostic_r2_2(output);
+fprintf('Finished in %.1f seconds\n',toc(started));
+end

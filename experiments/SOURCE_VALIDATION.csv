@@ -1,0 +1,18 @@
+Number,Folder,Status,Seconds,Details
+1,01_Main_8.4_Phase_Ambiguity,PASS: independent runtime,18.070728,MATLAB R2024b; default search path plus this experiment only
+2,02_Main_8.5_Distance_Sweep,PASS: independent runtime,8.7249454,MATLAB R2024b; default search path plus this experiment only
+3,03_Main_8.6_Known_Height,PASS: independent runtime,33.6767283,MATLAB R2024b; default search path plus this experiment only
+4,04_Main_8.7_Free_3D,PASS: independent runtime,47.0249256,MATLAB R2024b; default search path plus this experiment only
+5,05_Main_9.1_Ground_Vehicle,PASS: independent runtime,9.4627529,MATLAB R2024b; default search path plus this experiment only
+6,06_Main_9.2_UAV,PASS: independent runtime,39.8404454,MATLAB R2024b; default search path plus this experiment only
+7,07_Main_9.3_Ablation_Table11,PASS: independent runtime,186.9350605,MATLAB R2024b; default search path plus this experiment only
+8,08_Appendix_A.4_CRLB,PASS: independent runtime,0.6195356,MATLAB R2024b; default search path plus this experiment only
+9,09_Appendix_A.5_Known_Height_Plots,PASS: independent runtime,21.8821746,MATLAB R2024b; default search path plus this experiment only
+10,10_Appendix_A.6_Free_3D_Plots,PASS: independent runtime,33.0963424,MATLAB R2024b; default search path plus this experiment only
+11,11_Appendix_A.7_AATWR,PASS: independent runtime,0.5818993,MATLAB R2024b; default search path plus this experiment only
+12,12_Appendix_A.8_Phase_Calibration,PASS: independent runtime,0.5020696,MATLAB R2024b; default search path plus this experiment only
+13,13_Appendix_A.9_Independent_Seeds,PASS: independent runtime,162.7907941,MATLAB R2024b; default search path plus this experiment only
+14,14_Appendix_A.10_Tail_Errors,PASS: independent runtime,44.9776903,MATLAB R2024b; default search path plus this experiment only
+15,15_Response_R2.1_Geometry,PASS: independent runtime,5.8499058,MATLAB R2024b; default search path plus this experiment only
+16,16_Response_R2.6_Phase_Noise,PASS: independent runtime,47.6665852,MATLAB R2024b; default search path plus this experiment only
+17,17_Response_AE7_Pooled_RMSE,PASS: independent runtime,217.425919,MATLAB R2024b; default search path plus this experiment only

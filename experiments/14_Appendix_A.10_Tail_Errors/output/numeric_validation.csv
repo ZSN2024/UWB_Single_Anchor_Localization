@@ -1,0 +1,13 @@
+Experiment,Trajectory,Array,DistanceBin,Method,AllStatisticsMatch,MaximumAbsoluteDifference
+10A,recorded,3,0,Mixture-fixed-lag,1,0
+10A,recorded,3,0,IV,1,0
+10A,recorded,3,0,VII,1,0
+10A,recorded,3,0,WNLS-LM,1,0
+10A,recorded,3,0,Gaussian-MAP,1,0
+10B,recorded,3,0,Mixture-fixed-lag,1,0
+10B,recorded,3,0,III,1,0
+10B,recorded,3,0,V,1,0
+10B,recorded,3,0,VI,1,0
+10B,recorded,3,0,VIII,1,0
+10B,recorded,3,0,WNLS-LM,1,0
+10B,recorded,3,0,Gaussian-MAP,1,0

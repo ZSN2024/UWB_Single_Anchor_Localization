@@ -6,3 +6,8 @@
 *.mex*
 *.m~
 *.mlx
+
+# Local experiment diaries are machine-dependent.
+experiments/**/output/*.log
+experiments/**/output/**/USED_CODE.csv
+experiments/**/output/USED_CODE.csv

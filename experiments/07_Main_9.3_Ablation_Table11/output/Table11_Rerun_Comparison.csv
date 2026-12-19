@@ -1,0 +1,31 @@
+Experiment,Table11_Method,Table11_RMSE_cm,Rerun_RMSE_cm,Matches_To_2dp
+9C,MLTO-SW,4.31,4.30675908822626,1
+9C,Gaussian observations,5.82,5.82174203586228,1
+9C,Huber observation loss,4.67,4.66551915303763,1
+9C,No motion penalty,22.54,22.5368664030018,1
+9C,No modeled range bias,11.9,11.8961441720513,1
+9C,Zero-lag output,5.75,5.74837313356611,1
+9D,MLTO-SW,2.24,2.23559285066108,1
+9D,Gaussian observations,2.59,2.58555243551258,1
+9D,Huber observation loss,2.26,2.25769073668659,1
+9D,No motion penalty,9.42,9.42036588492982,1
+9D,No modeled range bias,5.58,5.5780024991132,1
+9D,Zero-lag output,3.77,3.77062381351876,1
+9E,MLTO-SW,2.58,2.58078287180753,1
+9E,Gaussian observations,3.09,3.09102608733531,1
+9E,Huber observation loss,2.66,2.65766746126459,1
+9E,No motion penalty,10.96,10.9609662970627,1
+9E,No modeled range bias,12.15,12.1545119325646,1
+9E,Zero-lag output,4.23,4.23155283842165,1
+10A,MLTO-SW,15.36,15.3569937671936,1
+10A,Gaussian observations,15.69,15.6903176303805,1
+10A,Huber observation loss,15.66,15.6576910231205,1
+10A,No motion penalty,16.25,16.2499396410115,1
+10A,No modeled range bias,23.64,23.6354622479131,1
+10A,Zero-lag output,19.07,19.072720984226,1
+10B,MLTO-SW,11.69,11.69492784735,1
+10B,Gaussian observations,12.4,12.4029418076161,1
+10B,Huber observation loss,11.25,11.2529893260537,1
+10B,No motion penalty,14.01,14.0053377062717,1
+10B,No modeled range bias,11.17,11.166726225625,1
+10B,Zero-lag output,12.99,12.9912531545921,1
