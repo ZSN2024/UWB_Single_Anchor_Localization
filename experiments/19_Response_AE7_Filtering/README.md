@@ -1,5 +1,7 @@
 # AE7 | Sensitivity to Cartesian output smoothing
 
+English | [中文](README_zh-CN.md)
+
 This standalone supplement compares the main benchmark with and without a causal filter on the estimated Cartesian coordinates. The estimator inputs in this comparison are unchanged. A separate four-configuration comparison is included in [COMPARISON.md](COMPARISON.md), with its own outputs in output_four_settings. This is a sensitivity study, not a reconstruction of an earlier end-to-end pipeline.
 
 ## Reproduce

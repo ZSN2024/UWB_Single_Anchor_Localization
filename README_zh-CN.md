@@ -12,7 +12,7 @@ Shuning Zhang, Liangming Chen, Hong Zhang, Renjing Xu, Bo Yang
 
 [项目概述](#项目概述) | [方法原理](#方法原理) | [实验结果](#实验结果) | [快速开始](#快速开始) | [实验目录](#实验目录) | [实验视频](https://youtu.be/79L-TbYtbS4)
 
-MATLAB R2024b | 17 项独立运行验证 | 仿真与机器人实验基准
+MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
 <img src="docs/assets/system_overview.png" alt="矩形与三角形 UWB 阵列硬件、机器人应用及室内部署示意" width="900">
 
@@ -84,7 +84,7 @@ MATLAB R2024b | 17 项独立运行验证 | 仿真与机器人实验基准
 
 ### 可复现性检查
 
-全部 **17 项实验**已在独立 MATLAB 进程中重新运行通过。两次完整消融运行均复现了**表 11 的全部 30 项数值**，精确至小数点后两位。实验包附有文件级 SHA256 校验清单。
+全部 **19 项实验**已在独立 MATLAB 进程中重新运行通过。两次完整消融运行均复现了**表 11 的全部 30 项数值**，精确至小数点后两位。实验包附有文件级 SHA256 校验清单。
 
 另外，采用四个独立 Twister 种子（`6211` 至 `6214`）覆盖全部 25 个主仿真条件。在 100 组条件与种子的配对比较中，MLTO-SW 的位置 RMSE 均低于 WNLS-LM。四个种子下，距离扫描、已知高度仿真和自由三维仿真的汇总 RMSE 分别为 **4.87 ± 0.48 cm**、**2.28 ± 0.05 cm** 和 **2.61 ± 0.05 cm**，均为四次运行的均值与样本标准差。
 
@@ -152,7 +152,7 @@ experiments/
     data/                  # 必要观测及参考指标
     output/                # 图片、结果表和验证记录
     run_experiment.m
-  ...                      # 共 17 个编号实验
+  ...                      # 共 19 个编号实验
   run_all_experiments.m
   EXPERIMENT_INDEX.csv
   RESULTS_TO_CODE_DATA.csv
@@ -168,6 +168,8 @@ tools/                     # 发布检查及文档工具
 主轨迹实验使用已确定分支的相位。实验 01 单独评估利用测距、连续相位增量和阵列几何的时序相位消歧。AATWR 时序测试属于理想协议数值验证。部署时需同时考虑五样本输出延迟和依赖硬件的求解耗时。项目不主张无条件的 CRLB 大小关系或广泛遮挡条件下的鲁棒性。
 
 ## AE7 补充滤波对比
+
+[中文实验说明](experiments/19_Response_AE7_Filtering/README_zh-CN.md) | [中文四配置对比](experiments/19_Response_AE7_Filtering/COMPARISON_zh-CN.md) | [中文 27 条件排名](experiments/19_Response_AE7_Filtering/CONDITION_RANKS_zh-CN.md)
 
 [实验 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) 在相同输入及评分帧下，比较无额外滤波、仅输入滤波、仅输出滤波和输入输出同时滤波。MLTO-SW 获得第一名的条件数分别为 27、3、25 和 3（共 27 个条件）。文档列出了全部排名变化及可能的因果滤波滞后影响，不改变正文的无额外滤波主表。[代码](experiments/19_Response_AE7_Filtering/run_experiment.m) | [各条件结果](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [汇总结果](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
 

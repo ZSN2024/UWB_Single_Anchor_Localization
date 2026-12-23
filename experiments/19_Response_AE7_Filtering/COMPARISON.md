@@ -1,5 +1,7 @@
 # AE7 supplementary filtering comparison
 
+English | [中文](COMPARISON_zh-CN.md)
+
 ## Scope
 
 The main benchmark uses the same inputs and scoring frames for all applicable methods without additional input or output filtering. This supplement assesses sensitivity to adding simple causal filters with fixed parameters. It covers 27 conditions and 176 applicable method-condition combinations. See the [runner](run_experiment.m), [four-configuration implementation](code/compare_four_settings.m) and [solver](code/fun_joint_trajectory.m).

@@ -1,5 +1,7 @@
 # Per-condition filtering rankings
 
+English | [中文](CONDITION_RANKS_zh-CN.md)
+
 All values are position RMSE in cm. Best-method ties use the stored numerical precision.
 
 | Condition | No filter rank | Output-only rank | Input-only rank | Both rank | Best method with both | MLTO-SW with both |
