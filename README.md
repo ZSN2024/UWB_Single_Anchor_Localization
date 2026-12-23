@@ -10,7 +10,7 @@ The Hong Kong University of Science and Technology (Guangzhou) | Southern Univer
 
 **English** | [简体中文](README_zh-CN.md)
 
-[Overview](#overview) | [Method](#method) | [Results](#results) | [Quick Start](#quick-start) | [Experiments](#experiments) | [Video](https://youtu.be/79L-TbYtbS4)
+[Overview](#overview) | [Method](#method) | [Results](#results) | [Quick Start](#quick-start) | [Experiments](#experiments)
 
 MATLAB R2024b | 19 reproduction and sensitivity experiments | Simulation and robot benchmarks
 
@@ -80,7 +80,6 @@ Reductions use the unrounded values in the [pooled results CSV](experiments/07_M
 
 - [Ground-vehicle trajectories and errors](experiments/05_Main_9.1_Ground_Vehicle/output/10A_recorded/r21_figure_11.pdf)
 - [UAV trajectories and errors](experiments/06_Main_9.2_UAV/output/10B_recorded/r21_figure_12.pdf)
-- [Experimental video](https://youtu.be/79L-TbYtbS4)
 
 ### Reproducibility Checks
 

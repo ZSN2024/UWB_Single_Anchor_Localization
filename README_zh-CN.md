@@ -10,7 +10,7 @@ Shuning Zhang, Liangming Chen, Hong Zhang, Renjing Xu, Bo Yang
 
 [English](README.md) | **简体中文**
 
-[项目概述](#项目概述) | [方法原理](#方法原理) | [实验结果](#实验结果) | [快速开始](#快速开始) | [实验目录](#实验目录) | [实验视频](https://youtu.be/79L-TbYtbS4)
+[项目概述](#项目概述) | [方法原理](#方法原理) | [实验结果](#实验结果) | [快速开始](#快速开始) | [实验目录](#实验目录)
 
 MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
@@ -80,7 +80,6 @@ MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
 - [地面车轨迹与误差](experiments/05_Main_9.1_Ground_Vehicle/output/10A_recorded/r21_figure_11.pdf)
 - [无人机轨迹与误差](experiments/06_Main_9.2_UAV/output/10B_recorded/r21_figure_12.pdf)
-- [实验视频](https://youtu.be/79L-TbYtbS4)
 
 ### 可复现性检查
 
