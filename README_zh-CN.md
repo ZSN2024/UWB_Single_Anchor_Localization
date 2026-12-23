@@ -165,7 +165,11 @@ tools/                     # 发布检查及文档工具
 
 主对比阶段不额外施加求解器输入或输出滤波。机器人基准 MAT 文件包含处理后的观测，其中距离来自记录数据，相位输入由动捕几何和重采样的记录相位残差构建。复现这些输入可以评估求解器在所提供数据上的表现，不能据此独立验证原始在线相位采集。历史数据处理与求解器对比阶段在 [DATA_FORMAT.md](experiments/DATA_FORMAT.md) 中分别说明。
 
-主轨迹实验使用已确定分支的相位。实验 01 单独评估带噪测距初始化与包裹相位恢复。AATWR 时序测试属于理想协议数值验证。部署时需同时考虑五样本输出延迟和依赖硬件的求解耗时。项目不主张无条件的 CRLB 大小关系或广泛遮挡条件下的鲁棒性。
+主轨迹实验使用已确定分支的相位。实验 01 单独评估利用测距、连续相位增量和阵列几何的时序相位消歧。AATWR 时序测试属于理想协议数值验证。部署时需同时考虑五样本输出延迟和依赖硬件的求解耗时。项目不主张无条件的 CRLB 大小关系或广泛遮挡条件下的鲁棒性。
+
+## AE7 补充滤波对比
+
+[实验 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) 在相同输入及评分帧下，比较无额外滤波、仅输入滤波、仅输出滤波和输入输出同时滤波。MLTO-SW 获得第一名的条件数分别为 27、3、25 和 3（共 27 个条件）。文档列出了全部排名变化及可能的因果滤波滞后影响，不改变正文的无额外滤波主表。[代码](experiments/19_Response_AE7_Filtering/run_experiment.m) | [各条件结果](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [汇总结果](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
 
 ## 引用与联系
 

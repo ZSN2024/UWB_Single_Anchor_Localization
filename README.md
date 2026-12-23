@@ -12,7 +12,7 @@ The Hong Kong University of Science and Technology (Guangzhou) | Southern Univer
 
 [Overview](#overview) | [Method](#method) | [Results](#results) | [Quick Start](#quick-start) | [Experiments](#experiments) | [Video](https://youtu.be/79L-TbYtbS4)
 
-MATLAB R2024b | 17 independently validated experiments | Simulation and robot benchmarks
+MATLAB R2024b | 19 reproduction and sensitivity experiments | Simulation and robot benchmarks
 
 <img src="docs/assets/system_overview.png" alt="Rectangular and triangular UWB array hardware, robot applications, and indoor deployment concepts" width="900">
 
@@ -36,7 +36,7 @@ The proposed **MLTO-SW** estimates a trajectory directly from per-element ranges
 
 For position $\boldsymbol p_i$ and element coordinate $\boldsymbol a_a$, the predicted distance is $r_a(\boldsymbol p_i)=\|\boldsymbol p_i-\boldsymbol a_a\|_2$. With element 1 as the reference, a resolved phase difference represents the path difference $r_1-r_a$.
 
-1. **Prepare observations.** Use calibrated ranges, reference-relative phase differences, and known element coordinates. Main benchmarks assume resolved phase branches. Experiment 01 separately tests branch selection initialized from noisy ranges alone.
+1. **Prepare observations.** Use calibrated ranges, reference-relative phase differences, and known element coordinates. Main benchmarks assume resolved phase branches. Experiment 01 separately tests temporal phase unwrapping using measured ranges, successive phase increments and known array geometry.
 2. **Fit joint observations.** Evaluate range and phase-derived path-difference residuals using separate mixture likelihoods and exact distances, without an intermediate angle-of-arrival estimate.
 3. **Exploit motion continuity.** Jointly optimize successive positions with a robust second-difference penalty in an overlapping sliding window.
 4. **Report positions.** The reference configuration holds at most 30 samples and reports a position after five later samples. Known-height and free-3D constraints use the same core optimizer.
@@ -84,7 +84,11 @@ Reductions use the unrounded values in the [pooled results CSV](experiments/07_M
 
 ### Reproducibility Checks
 
-All **17 experiments passed** fresh independent MATLAB-process execution. Both complete ablation runs reproduced all **30 Table 11 values** to two decimal places. File-level SHA256 manifests accompany the experiment package.
+The [validation records](experiments/RELEASE_VALIDATION.csv) document independent MATLAB-process execution. Both complete ablation runs reproduced all **30 Table 11 values** to two decimal places. File-level SHA256 manifests accompany the experiment package.
+
+### Supplementary Filtering Comparison (AE7)
+
+[Experiment 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) compares no additional filtering, input-only filtering, output-only filtering and both filters, with fixed parameters and the same scoring frames. MLTO-SW ranks first in 27/27 unfiltered conditions, 25/27 with output filtering, and 3/27 with both filters. The supplement reports all ranking changes and explains the possible effect of causal smoothing delay. These results do not change the unfiltered main tables. [Code](experiments/19_Response_AE7_Filtering/run_experiment.m) | [All-condition results](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [Pooled results](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
 
 Four independent Twister seeds (`6211` through `6214`) additionally cover all 25 main simulation conditions. MLTO-SW has lower position RMSE than WNLS-LM in all 100 paired condition/seed comparisons. Across the four seeds, its pooled RMSE is **4.87 +/- 0.48 cm**, **2.28 +/- 0.05 cm**, and **2.61 +/- 0.05 cm** for the distance sweep, known-height simulation, and free-3D simulation, respectively. These are mean and sample standard deviation across four runs.
 

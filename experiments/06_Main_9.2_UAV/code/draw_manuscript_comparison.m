@@ -1,6 +1,6 @@
 function draw_manuscript_comparison(panels,experiment,shape,output)
 % Render the scored frames from the main comparison, using shared method colors.
-keys = ["Mixture-fixed-lag","I","II","III","IV","V","VI","VII","VIII","WNLS-LM","Gaussian-MAP"];
+keys = ["Mixture-slide-window","I","II","III","IV","V","VI","VII","VIII","WNLS-LM","Gaussian-MAP"];
 labels = ["MLTO-SW","TA-RGA","AH-RGA","TA-LA","AH-LA","PCTOA", ...
     "TA-AGDOA","AH-AGDOA","PCTOA-GDOA","WNLS-LM","Gaussian-MAP"];
 colors = [0.81 0.13 0.20; 0.14 0.48 0.70; 0.14 0.48 0.70; ...

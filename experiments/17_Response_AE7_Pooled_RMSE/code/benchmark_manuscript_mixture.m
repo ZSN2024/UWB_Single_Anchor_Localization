@@ -25,6 +25,7 @@ root = fullfile(fileparts(fileparts(mfilename('fullpath'))),'data');
 outputRoot = fullfile(fileparts(fileparts(mfilename('fullpath'))),'output');
 report = table();
 details = table();
+diagnostics = table();
 if ~isempty(figureOutput)
     if ~exportAudit
         reference = readtable(fullfile(root,'manuscript_mixture_raw_input_W30_L5_ablation_table_metrics.csv'), ...
@@ -56,8 +57,9 @@ for experiment = ["9C","9D","9E","10A","10B"]
         end
         panels = cell(1,numel(modes));
         for mode = modes
-            [rows,extra,panel] = compare(s,experiment,shape,mode,recorded,filterInput,window,lag, ...
+            [rows,extra,panel,states] = compare(s,experiment,shape,mode,recorded,filterInput,window,lag, ...
                 ablation,false,~isempty(figureOutput));
+            diagnostics = [diagnostics;states]; %#ok<AGROW>
             if ~isempty(figureOutput) && ~exportAudit
                 scored = extra(extra.DistanceBin==0,:);
                 expected = reference(reference.Experiment==experiment & reference.Trajectory==shape & ...
@@ -96,6 +98,7 @@ if ~isempty(figureOutput)
     if exportAudit
         writetable(report,fullfile(figureOutput,'condition_metrics.csv'));
         writetable(details,fullfile(figureOutput,'table_metrics.csv'));
+        writetable(diagnostics,fullfile(figureOutput,'solver_diagnostics.csv'));
     end
     return
 end
@@ -106,6 +109,7 @@ if ablation, prefix = prefix+"_ablation"; end
 writetable(report,fullfile(outputRoot,prefix+"_metrics.csv"));
 writeRanks(report,outputRoot,prefix);
 if window>0, writetable(details,fullfile(outputRoot,prefix+"_table_metrics.csv")); end
+writetable(diagnostics,fullfile(outputRoot,'solver_diagnostics.csv'));
 end
 
 function report = compareSeeds(seeds,window,lag)
@@ -114,6 +118,7 @@ outputRoot = fullfile(fileparts(fileparts(mfilename('fullpath'))),'output');
 previousRng = rng;
 restoreRng = onCleanup(@()rng(previousRng));
 report = table();
+diagnostics = table();
 for seed = seeds(:).'
     rng(seed,'twister');
     for experiment = ["9C","9D","9E"]
@@ -136,7 +141,9 @@ for seed = seeds(:).'
             if ~isfolder(generated), mkdir(generated); end
             save(fullfile(generated,name+".mat"),'-struct','s');
             for mode = modes
-                rows = compare(s,experiment,shape,mode,false,false,window,lag,false,true);
+                [rows,~,~,states] = compare(s,experiment,shape,mode,false,false,window,lag,false,true);
+                states.Seed = repmat(seed,height(states),1);
+                diagnostics = [diagnostics;states]; %#ok<AGROW>
                 rows = rows(rows.DistanceBin==0,:);
                 rows.Seed = repmat(seed,height(rows),1);
                 report = [report;rows]; %#ok<AGROW>
@@ -145,14 +152,16 @@ for seed = seeds(:).'
         fprintf('Completed seed %d, experiment %s\n',seed,experiment);
     end
 end
-assert(height(report)==50*numel(seeds) && all(report.Unavailable==0));
+assert(height(report)==75*numel(seeds) && all(report.Unavailable==0));
 writetable(report,fullfile(outputRoot,"manuscript_mixture_seed_metrics.csv"));
+writetable(diagnostics,fullfile(outputRoot,'solver_diagnostics.csv'));
 end
 
-function [report,details,panel] = compare(s,experiment,shape,mode,recorded,filterInput,window,lag,ablation,seedValidation,figureOnly)
+function [report,details,panel,diagnostics] = compare(s,experiment,shape,mode,recorded,filterInput,window,lag,ablation,seedValidation,figureOnly)
 if nargin<10, seedValidation = false; end
 if nargin<11, figureOnly = false; end
 panel = [];
+diagnostics = table();
 knownZ = [];
 q = 10e-2;
 lambda = 6;
@@ -260,8 +269,13 @@ for i = 1:N
         end
         seed = P(i,:,methods==initializer);
         tick = tic;
-        p = fun_NLS(localA,di,ph,lambda,cov,seed-origin,KnownZ=knownZ, ...
+        [p,nlsInfo] = fun_NLS(localA,di,ph,lambda,cov,seed-origin,KnownZ=knownZ, ...
             RangeBias=bias,ElevationBias=elevationBias,Huber=cutoff);
+        record = table(i,all(isfinite(p),'all'),nlsInfo.converged,string(nlsInfo.status), ...
+            nlsInfo.iterations,NaN,NaN,NaN,'VariableNames', ...
+            {'Arrival','FiniteOutput','Converged','StopReason','Iterations','GradientInfNorm','ProjectedGradientInfNorm','Damping'});
+        record.Method = methods(j);
+        diagnostics = [diagnostics;record]; %#ok<AGROW>
         P(i,:,j) = p+origin;
         solveUs(i,j) = 1e6*toc(tick)+solveUs(i,methods==initializer);
     end
@@ -279,23 +293,25 @@ end
 outputs = ["none","manuscript"];
 common = true(N,1);
 if window>0
-    [stream,solveMs] = replayMixture(localA,d,phase,lambda,initial,knownZ,window,lag);
+    [stream,solveMs,states] = replayMixture(localA,d,phase,lambda,initial,knownZ,window,lag);
+    states.Method = repmat("Mixture-slide-window",height(states),1);
+    diagnostics = [diagnostics;states]; %#ok<AGROW>
     if experiment=="9C"
         k = min(N,window+lag+1);
         short = replayMixture(localA,d(1:k,:),phase(1:k,:),lambda,initial(1:k,:),knownZ,window,lag);
         assert(isequaln(short(:,:,1),stream(1:k,:,1)) && ...
             isequaln(short(1:k-lag,:,2),stream(1:k-lag,:,2)),"Streaming estimates must be prefix invariant.");
     end
-    methods = [methods,"Mixture-causal","Mixture-fixed-lag"];
+    methods = [methods,"Mixture-causal","Mixture-slide-window"];
     P = cat(3,P,stream+origin);
     frameUs = 1000*solveMs+solveUs(:,methods(1:end-2)==seedMethod);
     solveUs = [solveUs,frameUs,[frameUs(1+lag:end);nan(lag,1)]];
     streamP95 = repmat(prctile(solveMs,95),1,2);
-    if ablation
+    if ablation || seedValidation
         variants = ["Gaussian-MAP","Ablation-Huber","Ablation-no-motion","Ablation-no-bias"];
         losses = ["wnls","huber","mixture","mixture"];
         scales = [0.15,0.15,Inf,0.15];
-        if figureOnly
+        if figureOnly || seedValidation
             variants = variants(1);
             losses = losses(1);
             scales = scales(1);
@@ -304,17 +320,19 @@ if window>0
         for k = 1:numel(variants)
             if isinf(scales(k))
                 % Without coupling the objective separates by epoch. Solve at arrival.
-                [extraP,extraMs] = replayMixture(localA,d,phase,lambda,initial,knownZ,1,0, ...
+                [extraP,extraMs,states] = replayMixture(localA,d,phase,lambda,initial,knownZ,1,0, ...
                     losses(k),scales(k),true);
                 P(:,:,end+1) = extraP(:,:,1)+origin;
                 solveUs(:,end+1) = 1000*extraMs+seedUs;
             else
-                [extraP,extraMs] = replayMixture(localA,d,phase,lambda,initial,knownZ,window,lag, ...
+                [extraP,extraMs,states] = replayMixture(localA,d,phase,lambda,initial,knownZ,window,lag, ...
                     losses(k),scales(k),k~=4);
                 P(:,:,end+1) = extraP(:,:,2)+origin;
                 extraUs = 1000*extraMs+seedUs;
                 solveUs(:,end+1) = [extraUs(1+lag:end);nan(lag,1)];
             end
+            states.Method = repmat(variants(k),height(states),1);
+            diagnostics = [diagnostics;states]; %#ok<AGROW>
             fprintf('%s %s A%d: completed %s\n',experiment,shape,mode,variants(k));
             methods(end+1) = variants(k);
             streamP95(end+1) = prctile(extraMs,95);
@@ -326,7 +344,7 @@ if window>0
     fprintf('%s %s A%d: window solve P95 %.2f ms\n',experiment,shape,mode,solveP95);
 end
 if figureOnly
-    panel.keys = ["Mixture-fixed-lag",legacy,"WNLS-LM","Gaussian-MAP"];
+    panel.keys = ["Mixture-slide-window",legacy,"WNLS-LM","Gaussian-MAP"];
     [found,index] = ismember(panel.keys,methods);
     assert(all(found));
     panel.positions = P(common,:,index);
@@ -349,7 +367,7 @@ report = table();
 details = table();
 for output = outputs
     for j = 1:numel(methods)
-        if seedValidation && ~ismember(methods(j),["WNLS-LM","Mixture-fixed-lag"]), continue; end
+        if seedValidation && ~ismember(methods(j),["WNLS-LM","Mixture-slide-window","Gaussian-MAP"]), continue; end
         pos = P(:,:,j);
         if output=="manuscript", pos = filterColumns(pos,q); end
         for bin = unique([0;bins]).'
@@ -374,6 +392,11 @@ for output = outputs
             report = [report;row]; %#ok<AGROW>
         end
     end
+end
+if ~isempty(diagnostics)
+    diagnostics.Experiment = repmat(experiment,height(diagnostics),1);
+    diagnostics.Trajectory = repmat(shape,height(diagnostics),1);
+    diagnostics.Array = repmat(mode,height(diagnostics),1);
 end
 end
 
@@ -401,13 +424,15 @@ for k = 1:numel(names)
 end
 end
 
-function [position,solveMs] = replayMixture(A,d,phase,wavelength,initial,knownZ,window,lag,loss,scale,useBias)
+function [position,solveMs,diagnostics] = replayMixture(A,d,phase,wavelength,initial,knownZ,window,lag,loss,scale,useBias)
 if nargin<9, loss = "mixture"; scale = 0.15; useBias = true; end
 N = height(d);
 assert(N>lag);
 position = nan(N,3,2);
 solveMs = zeros(N,1);
 previous = zeros(0,3);
+finiteOutput = false(N,1); converged = false(N,1); reasons = strings(N,1);
+iterations = zeros(N,1); gradient = zeros(N,1); projected = zeros(N,1); damping = zeros(N,1);
 for arrival = 1:N
     first = max(1,arrival-window+1);
     frames = first:arrival;
@@ -421,7 +446,13 @@ for arrival = 1:N
     position(arrival,:,1) = estimate(end,:);
     if arrival>lag, position(arrival-lag,:,2) = estimate(end-lag,:); end
     previous = estimate;
+    finiteOutput(arrival) = info.finiteOutput; converged(arrival) = info.converged;
+    reasons(arrival) = info.stopReason; iterations(arrival) = info.iterations;
+    gradient(arrival) = info.gradientInfNorm; projected(arrival) = info.projectedGradientInfNorm;
+    damping(arrival) = info.damping;
 end
+diagnostics = table((1:N)',finiteOutput,converged,reasons,iterations,gradient,projected,damping, ...
+    'VariableNames',{'Arrival','FiniteOutput','Converged','StopReason','Iterations','GradientInfNorm','ProjectedGradientInfNorm','Damping'});
 end
 
 function writeRanks(report,root,prefix)

@@ -1,5 +1,5 @@
 "Number","Folder","Article_or_Response","Result","RunType"
-"1","01_Main_8.4_Phase_Ambiguity","Section 8.4","Figure 6: range-initialized wrapped-phase recovery","wrapped"
+"1","01_Main_8.4_Phase_Ambiguity","Section 8.4","Figure 6: full-track Gaussian and mixed-noise phase resolution","wrapped"
 "2","02_Main_8.5_Distance_Sweep","Section 8.5","Figure 7 and Table 4: distance sweep","benchmark"
 "3","03_Main_8.6_Known_Height","Section 8.6","Figure 9 and Table 6: known-height simulations","benchmark"
 "4","04_Main_8.7_Free_3D","Section 8.7","Figure 10 and Table 8: free-3D simulations","benchmark"
@@ -16,3 +16,5 @@
 "15","15_Response_R2.1_Geometry","R2-1; Detailed Comment 1","Response Figures R1 through R3: geometry checks","geometry"
 "16","16_Response_R2.6_Phase_Noise","R2-6; Detailed Comment 6","Response Figure R4: logged phase residuals and hardware audit","hardware"
 "17","17_Response_AE7_Pooled_RMSE","AE7","Pooled RMSE across five evaluation categories","ablation"
+"18","18_Supplement_Correlated_Covariance","Supplement F10","Independent-calibration full-covariance sensitivity","covariance"
+"19","19_Response_AE7_Filtering","AE7","Matched input/output filtering sensitivity in 27 conditions","filtering"

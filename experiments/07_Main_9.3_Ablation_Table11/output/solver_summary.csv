@@ -1,0 +1,10 @@
+File,Method,Solves,FiniteOutputs,Converged,CostTolerance,IterationLimit,DampingLimit
+\solver_diagnostics.csv,Ablation-Huber,15220,15220,14160,9368,1,0
+\solver_diagnostics.csv,Ablation-no-bias,15220,15220,6275,14200,4,0
+\solver_diagnostics.csv,Ablation-no-motion,15220,15220,15097,4541,15,0
+\solver_diagnostics.csv,Gaussian-MAP,15220,15220,15118,4454,0,0
+\solver_diagnostics.csv,Huber-LM,15220,15220,15178,0,42,0
+\solver_diagnostics.csv,Huber-LM-calibrated,5120,5120,5119,0,1,0
+\solver_diagnostics.csv,Mixture-slide-window,15220,15220,6865,14098,0,0
+\solver_diagnostics.csv,WNLS-LM,15220,15220,15220,0,0,0
+\solver_diagnostics.csv,WNLS-LM-calibrated,5120,5120,5120,0,0,0

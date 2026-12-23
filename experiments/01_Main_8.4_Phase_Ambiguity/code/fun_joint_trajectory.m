@@ -1,8 +1,9 @@
-function [P,info] = fun_joint_trajectory(A,d,phase,wavelength,seed,knownZ,loss,accelScale,useSimBias)
+function [P,info] = fun_joint_trajectory(A,d,phase,wavelength,seed,knownZ,loss,accelScale,useSimBias,observationCovariance)
 % Fit resolved raw ranges and phase differences. Inf disables the motion prior.
 % accelScale is in cm per sample squared, for uniformly sampled trajectories.
 assert(all(A(:,3)==0) && size(d,2)==height(A) && isequal(size(d),size(phase)));
 assert(all(isfinite([d,phase,seed]),'all') && all(phase(:,1)==0));
+if nargin<10, observationCovariance = []; end
 count = height(d);
 free = 3;
 if ~isempty(knownZ), free = 2; end
@@ -37,14 +38,21 @@ else
     K = sparse(0,numel(X));
 end
 channels = 2*height(A)-1;
+whitener = [];
+if ~isempty(observationCovariance)
+    assert(isequal(size(observationCovariance),[channels,channels]) && isequal(loss,"wnls"));
+    L = chol(observationCovariance,'lower');
+    whitener = kron(sparse(L\eye(channels)),speye(count));
+end
 row = repmat((1:count*channels)',1,free);
 col = repmat((1:count)',channels,1)+(0:free-1)*count;
 mu = 1e-3;
 [f,g,H,P] = model(X);
 initial = f;
 accepted = 0;
+stopReason = "iteration_limit";
 for iteration = 1:50
-    if norm(g,inf) < 1e-5, break; end
+    if norm(g,inf) < 1e-5, stopReason = "gradient_tolerance"; break; end
     step = -(H+mu*spdiags(max(diag(H),1e-5),0,numel(X),numel(X)))\g;
     trial = X+reshape(step,size(X));
     if free==3, trial(:,3) = max(1e-4,trial(:,3)); end
@@ -54,13 +62,21 @@ for iteration = 1:50
         X = trial; f = ft; g = gt; H = Ht; P = Pt;
         accepted = accepted+1;
         mu = max(1e-8,mu/3);
-        if change < 1e-9*max(1,abs(f)), break; end
+        if change < 1e-9*max(1,abs(f)), stopReason = "cost_tolerance"; break; end
     else
         mu = mu*10;
-        if mu > 1e9, break; end
+        if mu > 1e9, stopReason = "damping_limit"; break; end
     end
 end
-info = struct('initialCost',initial,'cost',f,'iterations',iteration,'accepted',accepted);
+projected = reshape(g,size(X));
+if free==3
+    active = X(:,3)<=1e-4 & projected(:,3)>0;
+    projected(active,3) = 0;
+end
+info = struct('initialCost',initial,'cost',f,'iterations',iteration,'accepted',accepted, ...
+    'stopReason',stopReason,'gradientInfNorm',norm(g,inf), ...
+    'projectedGradientInfNorm',norm(projected(:),inf),'converged',norm(projected(:),inf)<1e-5, ...
+    'finiteOutput',all(isfinite(P),'all') && isfinite(f),'damping',mu);
 
     function [cost,gradient,hessian,position] = model(x)
         position = seed;
@@ -89,6 +105,14 @@ info = struct('initialCost',initial,'cost',f,'iterations',iteration,'accepted',a
         gradient = J'*residualScore(:)+K'*(weight.*second);
         hessian = J'*spdiags(weights(:),0,numel(weights),numel(weights))*J+ ...
             K'*spdiags(weight,0,numel(weight),numel(weight))*K;
+        if ~isempty(whitener)
+            observation = [rd+rangeMean,rp];
+            whiteResidual = whitener*observation(:);
+            whiteJ = whitener*J;
+            cost = 0.5*(whiteResidual'*whiteResidual)+sum(second.^2./(scale+1));
+            gradient = whiteJ'*whiteResidual+K'*(weight.*second);
+            hessian = whiteJ'*whiteJ+K'*spdiags(weight,0,numel(weight),numel(weight))*K;
+        end
     end
 end
 

@@ -17,7 +17,7 @@ Results and the execution log are written into that folder's `output` directory.
 
 | Folder | Manuscript location | Reproduced result |
 | --- | --- | --- |
-| 01 | Section 8.4 | Range-initialized wrapped-phase recovery, Figure 6 |
+| 01 | Section 8.4 | Temporal phase resolution on complete Gaussian and mixed-noise tracks, Figure 6 |
 | 02 | Section 8.5 | Distance sweep, Figure 7 and Table 4 |
 | 03 | Section 8.6 | Known-height simulations, Figure 9 and Table 6 |
 | 04 | Section 8.7 | Free-3D simulations, Figure 10 and Table 8 |
@@ -34,6 +34,7 @@ Results and the execution log are written into that folder's `output` directory.
 | 15 | R2-1 and detailed comment 1 | Noise-free geometry and finite-baseline checks, Figures R1–R3 |
 | 16 | R2-6 and detailed comment 6 | Logged phase residuals, Figure R4 and hardware-data audit |
 | 17 | AE7 | Pooled RMSE comparison across the five evaluation categories |
+| 18 | Supplement F10 | Independent-calibration full-covariance sensitivity |
 
 Sections 8.6 and 8.7 reproduce every trajectory contributing to their tables. Folders 09 and 10 also reproduce the supplementary plots independently. Diagrams, photographs, static parameter tables and proofs without numerical experiments do not have artificial reproduction scripts. Appendix A.11 contains solver settings already present in the experiment code.
 
@@ -47,7 +48,9 @@ The trajectory-plot experiments also check deterministic error statistics agains
 
 ## Full Suite and Algorithm Entry Points
 
-Set Current Folder to this package directory and run `run_all_experiments` to execute all 17 experiments in separate MATLAB processes. To select a subset, use an index vector, for example `run_all_experiments([1 2 8])`. Every run records status in `RELEASE_VALIDATION.csv`. Each numbered directory can still be copied and run independently without the suite runner.
+Set Current Folder to this package directory and run `run_all_experiments` to execute the 19 experiments in separate MATLAB processes and fresh temporary directories. To select a subset, use an index vector, for example `run_all_experiments([1 2 8])`. Every run records status in `RELEASE_VALIDATION.csv`. Each numbered directory can still be copied and run independently without the suite runner.
+
+Experiment [19](19_Response_AE7_Filtering/COMPARISON.md) supplements the unfiltered main benchmark with fixed-parameter input and output filtering comparisons. It reports all 27 conditions, all applicable main methods and every ranking change. The main comparison remains unfiltered.
 
 The MLTO-SW core is `code/fun_joint_trajectory.m` in the trajectory experiments. Sliding-window scheduling is implemented by `replayMixture` inside `code/benchmark_manuscript_mixture.m`. See [ALGORITHMS.md](ALGORITHMS.md) for the internal method identifiers, units, and main configuration.
 

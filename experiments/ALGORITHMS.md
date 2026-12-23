@@ -14,7 +14,7 @@ These likelihood parameters are matched to the synthetic noise model. They are n
 
 | Paper name | Internal identifier | Implementation |
 | --- | --- | --- |
-| MLTO-SW | Mixture-fixed-lag | replayMixture with mixture observations |
+| MLTO-SW | Mixture-slide-window | replayMixture with mixture observations |
 | Gaussian-MAP | Gaussian-MAP | Matched trajectory solver with Gaussian observations |
 | WNLS-LM | WNLS-LM | fun_NLS.m |
 | TA-RGA | I | fun_I.m |
@@ -30,6 +30,6 @@ Only methods applicable to a given geometry and observation setting are evaluate
 
 ## Phase front end and units
 
-Experiment 01 uses `resolve_phase_branch.m` and `simulate_wrapped_phase_r25.m` to estimate an initial position from noisy ranges, select integer phase lifts, and apply acceptance checks. Main trajectory experiments assume resolved phase inputs.
+Experiment 01 compares raw phase differences, raw ranges and unwrapped phase differences. `resolve_phase_temporal.m` requires two consecutive wins with cumulative evidence. `benchmark_temporal_ambiguity.m` fits both phase series jointly with ranges. `figure6_ranges.m` uses the range-only mode and predicts phases from the range-only fit. Figure 6 scores every position and pair. The earlier range-initialized branch diagnostic remains separate. Main trajectory experiments assume resolved phase inputs.
 
 The core optimizer takes ranges and positions in centimeters and phase in radians. Main archived `dphi` arrays use degrees and are converted by the benchmark. Samples are assumed uniformly spaced when using the second-difference scale.

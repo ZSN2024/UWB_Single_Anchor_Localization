@@ -1,0 +1,10 @@
+Condition,Series,PhaseRMSE_deg,PositionRMSE_cm
+Gaussian 0.5 cm,raw phase differences,279.699144800702,135.587253297414
+Gaussian 0.5 cm,raw ranges,31.1035140316146,28.5174056794335
+Gaussian 0.5 cm,unwrapped phase differences,12.4884207854564,1.82740301959343
+Gaussian 2 cm,raw phase differences,279.699144800702,138.22407627656
+Gaussian 2 cm,raw ranges,110.974640418224,62.7387949074956
+Gaussian 2 cm,unwrapped phase differences,22.6504522110123,8.00951822338463
+Mixed,raw phase differences,278.594647530828,139.438765832421
+Mixed,raw ranges,294.491090455756,144.448087358873
+Mixed,unwrapped phase differences,47.9871298342222,22.2836541764056

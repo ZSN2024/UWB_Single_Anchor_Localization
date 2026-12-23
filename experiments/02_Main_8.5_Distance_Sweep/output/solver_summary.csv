@@ -1,0 +1,4 @@
+File,Method,Solves,FiniteOutputs,Converged,CostTolerance,IterationLimit,DampingLimit
+\9C_distance\solver_diagnostics.csv,Gaussian-MAP,500,500,476,137,0,0
+\9C_distance\solver_diagnostics.csv,Mixture-slide-window,500,500,287,494,0,0
+\9C_distance\solver_diagnostics.csv,WNLS-LM,500,500,500,0,0,0

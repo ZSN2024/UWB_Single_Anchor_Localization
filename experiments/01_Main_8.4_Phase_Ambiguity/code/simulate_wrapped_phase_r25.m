@@ -1,4 +1,4 @@
-function simulate_wrapped_phase_r25(auditCsv)
+function simulate_wrapped_phase_r25(auditCsv,mode)
 % Dedicated ambiguity experiment. Lengths are in cm and phases in radians.
 if nargin == 0
     auditCsv = fullfile(fileparts(mfilename('fullpath')), 'wrapped_phase_r25_audit.csv');
@@ -11,6 +11,10 @@ azimuth = (0:719)'*pi/360;
 truth = [100*cos(azimuth),100*sin(azimuth),40+0*azimuth];
 trueRanges = rangesAt(truth,array);
 truePhase = phaseFromRanges(trueRanges,wavelength);
+if nargin>=2 && mode=="mixed-only"
+    mixedNoiseFullTrack(array,truth,wavelength,folder);
+    return;
+end
 fullPhase = truePhase + deg2rad(6)*randn(size(truePhase));
 wrapped = mod(fullPhase+pi,2*pi)-pi;
 referenceCycle = round((fullPhase-wrapped)/(2*pi));
@@ -100,6 +104,7 @@ writetable(summary,fullfile(folder,stem+"_summary.csv"));
 exportgraphics(figureHandle,fullfile(folder,'wrapped_phase_r25_results.pdf'),'ContentType','vector');
 exportgraphics(figureHandle,fullfile(folder,'wrapped_phase_r25_results.png'),'Resolution',180);
 close(figureHandle);
+mixedNoiseFullTrack(array,truth,wavelength,folder);
 end
 
 function ranges = rangesAt(position,array)
@@ -129,9 +134,11 @@ for i = 1:height(measured)
 end
 end
 
-function position = trajectoryFit(array,ranges,phase,wavelength,coarse,complete,lag)
+function [position,released] = trajectoryFit(array,ranges,phase,wavelength,coarse,complete,lag,useBias)
+if nargin<8, useBias = false; end
 count = height(ranges);
 position = nan(size(coarse));
+released = false(count,1);
 previous = nan(size(coarse));
 for arrival = 1:count
     if ~complete(arrival), continue; end
@@ -144,11 +151,97 @@ for arrival = 1:count
     warm = all(isfinite(previous(frames,:)),2);
     seed(warm,:) = previous(frames(warm),:);
     [fit,info] = fun_joint_trajectory(array,ranges(frames,:), ...
-        [zeros(numel(frames),1),phase(frames,:)],wavelength,seed,[],"mixture",0.15,false);
+        [zeros(numel(frames),1),phase(frames,:)],wavelength,seed,[],"mixture",0.15,useBias);
     assert(all(isfinite(fit),'all') && info.cost<=info.initialCost);
     previous(frames,:) = fit;
-    if numel(frames)>lag, position(arrival-lag,:) = fit(end-lag,:); end
+    if numel(frames)>lag
+        position(arrival-lag,:) = fit(end-lag,:);
+        released(arrival) = true;
+    end
 end
+end
+
+function mixedNoiseFullTrack(array,truth,wavelength,folder)
+% Missing phase-refined positions fall back to measured-range-only estimates.
+summary = table(); allFrames = table();
+truePhase = phaseFromRanges(rangesAt(truth,array),wavelength);
+baseline = vecnorm(array(2:end,:)-array(1,:),2,2).';
+for seed = 6211:6214
+    rng(seed,'twister');
+    [~,measured,~,phaseDeg] = fun_of_Measurement_Simulation(truth,array,wavelength);
+    fullPhase = deg2rad(phaseDeg(:,2:end));
+    wrapped = mod(fullPhase+pi,2*pi)-pi;
+    coarse = fitRanges(measured,array);
+    predicted = phaseFromRanges(rangesAt(coarse,array),wavelength);
+    resolved = resolve_phase_branch(wrapped,predicted,baseline,wavelength);
+    accepted = isfinite(resolved);
+    correct = round((predicted-wrapped)/(2*pi))==round((fullPhase-wrapped)/(2*pi));
+    wrong = accepted & ~correct;
+    complete = all(accepted,2);
+    mixedLag = 1;
+    [fused,released] = trajectoryFit(array,measured,resolved,wavelength,coarse,complete,mixedLag,true);
+    principalFit = trajectoryFit(array,measured,wrapped,wavelength,coarse,complete,mixedLag,true);
+    used = all(isfinite(fused),2);
+    assert(isequal(used,all(isfinite(principalFit),2)));
+    principalPosition = coarse;
+    principalPosition(used,:) = principalFit(used,:);
+    principalPositionError = vecnorm(principalPosition-truth,2,2);
+    referenceCycle = round((fullPhase-wrapped)/(2*pi));
+    selectedCycle = round((predicted-wrapped)/(2*pi));
+    beforePhaseError = rad2deg(wrapped-truePhase);
+    afterPhaseError = beforePhaseError;
+    afterPhaseError(accepted) = rad2deg(resolved(accepted)-truePhase(accepted));
+    position = coarse;
+    position(used,:) = fused(used,:);
+    assert(all(isfinite(position),'all'));
+    error = vecnorm(position-truth,2,2);
+    coarseError = vecnorm(coarse-truth,2,2);
+    conditional = NaN;
+    if any(used), conditional = sqrt(mean(error(used).^2)); end
+    n = height(truth);
+    row = table(seed,n,numel(accepted),nnz(accepted),nnz(wrong), ...
+        nnz(wrong)/max(1,nnz(accepted)),nnz(wrong)/numel(accepted),nnz(complete), ...
+        nnz(used),mean(used),nnz(~used),1,sqrt(mean(error.^2)),sqrt(mean(coarseError.^2)), ...
+        conditional,longestRun(~released),0, ...
+        'VariableNames',{'Seed','Frames','Pairs','AcceptedPairs','WrongAcceptedPairs', ...
+        'WrongGivenAcceptedRate','WrongPerPairRate','CompleteFrames','FusedFrames','FusedCoverage', ...
+        'FallbackFrames','FullTrackCoverage','FullTrackRMSE_cm','RangeOnlyFullTrackRMSE_cm', ...
+        'FusedConditionalRMSE_cm','LongestNoFusedRelease_samples','LongestNoPosition_samples'});
+    row.Lag_samples = mixedLag;
+    row.SuccessfulNonzeroCorrections = nnz(accepted & correct & referenceCycle~=0);
+    row.WrongNonzeroCorrections = nnz(accepted & ~correct & selectedCycle~=0);
+    row.SpoiledPrincipalPairs = nnz(accepted & referenceCycle==0 & selectedCycle~=0);
+    row.PrincipalPhaseRMS_All_deg = rms(beforePhaseError(:));
+    row.ResolvedWithWrappedFallbackPhaseRMS_All_deg = rms(afterPhaseError(:));
+    row.PrincipalPhaseRMS_Accepted_deg = rms(beforePhaseError(accepted));
+    row.ResolvedPhaseRMS_Accepted_deg = rms(afterPhaseError(accepted));
+    row.ResolvedPhaseRMS_CorrectAccepted_deg = rms(afterPhaseError(accepted & correct));
+    row.CorrectAcceptedRate = nnz(accepted & correct)/max(1,nnz(accepted));
+    row.PrincipalFullTrackRMSE_cm = rms(principalPositionError);
+    row.PrincipalMatchedFusedRMSE_cm = rms(principalPositionError(used));
+    row.RangeMatchedFusedRMSE_cm = rms(coarseError(used));
+    summary = [summary;row]; %#ok<AGROW>
+    frames = table(repmat(seed,n,1),(1:n)',used,released,~used,error,coarseError, ...
+        position(:,1),position(:,2),position(:,3), ...
+        'VariableNames',{'Seed','Frame','FusedPositionUsed','FusedReleasedAtArrival','RangeFallback', ...
+        'Error_cm','RangeOnlyError_cm','X_cm','Y_cm','Z_cm'});
+    frames.PrincipalFullTrackError_cm = principalPositionError;
+    allFrames = [allFrames;frames]; %#ok<AGROW>
+    [frame,pair] = ndgrid(1:n,2:height(array));
+    detail = table(repmat(seed,numel(wrapped),1),frame(:),pair(:),accepted(:), ...
+        referenceCycle(:),selectedCycle(:),beforePhaseError(:),afterPhaseError(:), ...
+        'VariableNames',{'Seed','Frame','Element','Accepted','ReferenceCycle', ...
+        'SelectedCycle','PrincipalError_deg','ResolvedWithWrappedFallbackError_deg'});
+    writetable(detail,fullfile(folder,sprintf('mixed_noise_phase_pairs_%d.csv',seed)));
+end
+writetable(summary,fullfile(folder,'mixed_noise_full_track_summary.csv'));
+writetable(allFrames,fullfile(folder,'mixed_noise_full_track_positions.csv'));
+disp(summary);
+end
+
+function longest = longestRun(mask)
+edges = diff([false;mask(:);false]);
+longest = max([0;find(edges==-1)-find(edges==1)]);
 end
 
 function plotCDF(error)

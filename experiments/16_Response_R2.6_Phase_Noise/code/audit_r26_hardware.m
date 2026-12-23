@@ -139,6 +139,15 @@ hardware = ismember(metrics.Experiment, ["10A", "10B"]) & metrics.Output == "non
     metrics.DistanceBin == 0 & ismember(metrics.Method, paperMethods);
 tails = metrics(hardware, {'Experiment','Method','Epochs','RMSE_cm','P95_cm','Unavailable'});
 tails.Method(tails.Method == "Mixture-slide-window") = "MLTO-SW";
+expected = { ["IV","VII","WNLS-LM","Gaussian-MAP","MLTO-SW"], ...
+    ["III","V","VI","VIII","WNLS-LM","Gaussian-MAP","MLTO-SW"] };
+for k = 1:2
+    names = ["10A","10B"];
+    actual = tails.Method(tails.Experiment==names(k));
+    assert(numel(actual)==numel(expected{k}) && isequal(sort(actual),sort(expected{k}(:))), ...
+        'Hardware tail method set is incomplete or duplicated.');
+end
+assert(height(tails)==12 && all(isfinite(tails.RMSE_cm)) && all(isfinite(tails.P95_cm)));
 assert(all(tails.Unavailable == 0));
 writetable(tails, ...
     fullfile(outputDir, 'R26_Hardware_Error_Tails.csv'));

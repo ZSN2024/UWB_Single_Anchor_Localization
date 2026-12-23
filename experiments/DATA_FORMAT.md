@@ -4,7 +4,7 @@
 
 MAT files contain reference positions `Pr`, array coordinates `A1` through `A4`, ranges `d1` through `d4`, and reference-relative phase differences `dphi1` through `dphi4`. Coordinates, wavelengths, ranges, and position errors use centimeters. Stored main-benchmark phase differences use degrees. The benchmark converts them to radians before calling the trajectory optimizer. The phase at the reference element is zero.
 
-The main simulation experiments load the supplied noisy observations. Experiment 13 regenerates noise with Twister seeds 6211 through 6214 for 25 conditions. The generation model is synthetic and does not establish general non-line-of-sight robustness. Experiment 01 wraps synthetic phase observations and tests range-initialized branch selection separately.
+The main simulation experiments load the supplied noisy observations. Experiment 13 regenerates noise with Twister seeds 6211 through 6214 for 25 conditions. The generation model is synthetic and does not establish general non-line-of-sight robustness. Experiment 01 separately wraps synthetic phases and compares principal, range-initialized and temporal estimates. Seed 25 supplies both Gaussian cases; seeds 6211 through 6218 supply the mixed-noise cases. The full noisy cycle is used only for evaluation. Phase errors are in degrees and position errors in centimeters.
 
 ## Robot benchmark observations
 
@@ -29,6 +29,8 @@ Historical trajectory keys `circle`, `squar`, and `triangular` mean circular, sq
 ## Metrics and validation
 
 `table_metrics.csv` includes position squared-error sums `PosSSE` and scored counts `PosN`, with analogous fields for range, azimuth, and elevation. Pooled position RMSE is `sqrt(sum(PosSSE)/sum(PosN))`, using whole-trajectory records with `DistanceBin=0`. Do not average per-condition RMSE values directly.
+
+Azimuth uses the historical method-specific validity mask, excluding estimates or reference points with absolute elevation at least 89 degrees or zero range. `scoring_counts.csv` reports each method's `AzN` and `PosN` by condition. Thus azimuth statistics need not use the same frames across methods. Position RMSE uses the common scoring mask and is unaffected by this azimuth-only exclusion.
 
 `condition_metrics.csv` contains statistics per condition and method. Plotting runs also save per-frame estimates and errors in `estimates_*.mat`. Timing fields such as `ACT_us` depend on the runtime environment and are excluded from deterministic numerical checks.
 

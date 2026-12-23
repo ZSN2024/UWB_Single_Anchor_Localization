@@ -1,5 +1,5 @@
 Experiment,Trajectory,Array,DistanceBin,Method,AllStatisticsMatch,MaximumAbsoluteDifference
-10B,recorded,3,0,Mixture-fixed-lag,1,0
+10B,recorded,3,0,Mixture-slide-window,1,0
 10B,recorded,3,0,III,1,0
 10B,recorded,3,0,V,1,0
 10B,recorded,3,0,VI,1,0

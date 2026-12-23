@@ -19,6 +19,12 @@ if isfile(fullfile(folder,'table_metrics.csv'))
         result.(metric+"MAX") = splitapply(@max,data.(metric+"MAX"),group);
     end
     result.ACT_us = splitapply(@mean,data.ACT_us,group);
+    for metric = ["Pos","Dist","Az","El"]
+        result.(metric+"N") = splitapply(@sum,data.(metric+"N"),group);
+    end
+    counts = data(:,{'Experiment','Trajectory','Array','Method','PosN','DistN','AzN','ElN'});
+    counts.Method = display_method(counts.Method);
+    writetable(counts,fullfile(folder,'scoring_counts.csv'));
     result.Method = display_method(result.Method);
     writetable(result,fullfile(folder,'Tables_04_06_08_09_10_by_array.csv'));
     manuscript = result;
@@ -58,7 +64,7 @@ end
 end
 
 function names = display_method(names)
-keys = ["I","II","III","IV","V","VI","VII","VIII","Mixture-fixed-lag"];
+keys = ["I","II","III","IV","V","VI","VII","VIII","Mixture-slide-window"];
 labels = ["TA-RGA","AH-RGA","TA-LA","AH-LA","PCTOA","TA-AGDOA","AH-AGDOA","PCTOA-GDOA","MLTO-SW"];
 [found,index] = ismember(names,keys);
 names(found) = labels(index(found));

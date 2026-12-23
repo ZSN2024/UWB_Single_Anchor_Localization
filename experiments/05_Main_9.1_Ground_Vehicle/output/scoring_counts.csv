@@ -1,0 +1,6 @@
+Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
+10A,recorded,3,MLTO-SW,995,995,995,995
+10A,recorded,3,AH-LA,995,995,995,995
+10A,recorded,3,AH-AGDOA,995,995,995,995
+10A,recorded,3,WNLS-LM,995,995,995,995
+10A,recorded,3,Gaussian-MAP,995,995,995,995

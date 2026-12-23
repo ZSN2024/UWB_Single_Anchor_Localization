@@ -1,0 +1,6 @@
+File,Method,Solves,FiniteOutputs,Converged,CostTolerance,IterationLimit,DampingLimit
+\solver_diagnostics.csv,MAP-diagonal,2160,2160,2086,1671,0,0
+\solver_diagnostics.csv,MAP-full,2160,2160,1941,1778,0,0
+\solver_diagnostics.csv,MLTO-SW,2160,2160,68,2139,2,0
+\solver_diagnostics.csv,WNLS-diagonal,2160,2160,2160,0,0,0
+\solver_diagnostics.csv,WNLS-full,2160,2160,2160,0,0,0
