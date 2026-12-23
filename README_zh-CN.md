@@ -2,7 +2,7 @@
 
 # 面向室内移动机器人的平面阵列天线单基站 UWB 定位系统
 
-**MLTO-SW：基于滑动窗口的混合似然轨迹优化**
+**MLSWL：混合似然滑动窗口定位**
 
 Shuning Zhang, Liangming Chen, Hong Zhang, Renjing Xu, Bo Yang
 
@@ -24,13 +24,13 @@ MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
 采用平面天线阵列的单基站超宽带（UWB）系统可以简化室内定位基础设施。紧凑阵列的短基线会使某些方向上的位置估计对观测误差敏感。本项目研究联合测距与相位差定位，并提供几何解算、线性化估计和迭代优化算法的可复现对比。
 
-提出的 **MLTO-SW**（mixed-likelihood trajectory optimization with a sliding window）直接利用各阵元的距离及已消歧的相位差估计轨迹。精确球面波距离建立位置与观测之间的联系，两类观测分别采用混合似然建模，并通过鲁棒二阶差分运动惩罚在滑动窗口中关联连续位置。
+提出的 **MLSWL**（Mixed-Likelihood Sliding-Window Localization）直接利用各阵元的距离及已消歧的相位差估计轨迹。精确球面波距离建立位置与观测之间的联系，两类观测分别采用混合似然建模，并通过鲁棒二阶差分运动惩罚在滑动窗口中关联连续位置。
 
 ### 主要贡献
 
 - **阵列测量协议。** 阵列天线双向测距（AATWR）模型在传播互易、阵列接收时间戳可比及通道相位已标定的条件下，通过一次三包交换获得阵列观测。在这些假设下，`n` 个阵元所需的空中数据包数由 `3n` 减少至 `3`。实验 11 检查理想时序模型。
 - **统一评估基准。** 在每个条件下，可用的几何算法、线性化最小二乘算法、迭代优化算法以及 WNLS-LM 和 Gaussian-MAP 使用相同观测和评分帧。对比阶段不额外施加求解器输入或输出滤波。
-- **滑动窗口估计。** MLTO-SW 将独立建模的距离与相位混合似然和鲁棒运动连续性结合。在三类仿真和两项机器人实验组成的全部 27 个评估条件中，MLTO-SW 的位置 RMSE 均低于主要对比方法。
+- **滑动窗口估计。** MLSWL 将独立建模的距离与相位混合似然和鲁棒运动连续性结合。在三类仿真和两项机器人实验组成的全部 27 个评估条件中，MLSWL 的位置 RMSE 均低于主要对比方法。
 
 ## 方法原理
 
@@ -43,7 +43,7 @@ MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
 | 方法 | 观测模型 | 时间维度处理 |
 | --- | --- | --- |
-| **MLTO-SW** | 测距和已消歧相位差分别采用混合似然 | 滑动窗口及鲁棒运动惩罚 |
+| **MLSWL** | 测距和已消歧相位差分别采用混合似然 | 滑动窗口及鲁棒运动惩罚 |
 | Gaussian-MAP | 相同的联合观测，采用高斯观测似然 | 相同窗口、运动惩罚及输出延迟 |
 | WNLS-LM | 协方差加权的联合测距与相位差 | 逐帧独立优化 |
 | 几何、线性化与迭代基准 | 各模型对应的距离、相位或给定高度 | 按场景选择适用算法 |
@@ -55,12 +55,12 @@ MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 ## 实验结果
 
 <div align="center">
-<img src="docs/assets/benchmark_rmse.png" alt="WNLS-LM、Gaussian-MAP 和 MLTO-SW 在五类评估中的汇总位置 RMSE" width="1000">
+<img src="docs/assets/benchmark_rmse.png" alt="WNLS-LM、Gaussian-MAP 和 MLSWL 在五类评估中的汇总位置 RMSE" width="1000">
 </div>
 
 **汇总位置 RMSE，单位为厘米，越低越好。** 对相同评分帧的欧氏位置误差平方汇总后，再计算平方根。
 
-| 评估场景 | WNLS-LM | Gaussian-MAP | **MLTO-SW** | 相对 Gaussian-MAP 的降低比例 |
+| 评估场景 | WNLS-LM | Gaussian-MAP | **MLSWL** | 相对 Gaussian-MAP 的降低比例 |
 | --- | ---: | ---: | ---: | ---: |
 | 距离扫描 | 21.68 | 5.82 | **4.31** | 26.0% |
 | 已知高度仿真 | 9.42 | 2.59 | **2.24** | 13.5% |
@@ -86,7 +86,7 @@ MATLAB R2024b | 19 项独立运行验证 | 仿真与机器人实验基准
 
 全部 **19 项实验**已在独立 MATLAB 进程中重新运行通过。两次完整消融运行均复现了**表 11 的全部 30 项数值**，精确至小数点后两位。实验包附有文件级 SHA256 校验清单。
 
-另外，采用四个独立 Twister 种子（`6211` 至 `6214`）覆盖全部 25 个主仿真条件。在 100 组条件与种子的配对比较中，MLTO-SW 的位置 RMSE 均低于 WNLS-LM。四个种子下，距离扫描、已知高度仿真和自由三维仿真的汇总 RMSE 分别为 **4.87 ± 0.48 cm**、**2.28 ± 0.05 cm** 和 **2.61 ± 0.05 cm**，均为四次运行的均值与样本标准差。
+另外，采用四个独立 Twister 种子（`6211` 至 `6214`）覆盖全部 25 个主仿真条件。在 100 组条件与种子的配对比较中，MLSWL 的位置 RMSE 均低于 WNLS-LM。四个种子下，距离扫描、已知高度仿真和自由三维仿真的汇总 RMSE 分别为 **4.87 ± 0.48 cm**、**2.28 ± 0.05 cm** 和 **2.61 ± 0.05 cm**，均为四次运行的均值与样本标准差。
 
 详见[运行记录](experiments/RELEASE_VALIDATION.csv)、[验证流程](experiments/VALIDATION.md)和[独立种子实验](experiments/13_Appendix_A.9_Independent_Seeds/README.md)。
 
@@ -139,7 +139,7 @@ run_all_experiments
 
 | 功能 | 文件或函数 |
 | --- | --- |
-| MLTO-SW 目标函数与优化器 | [`fun_joint_trajectory.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_joint_trajectory.m) |
+| MLSWL 目标函数与优化器 | [`fun_joint_trajectory.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_joint_trajectory.m) |
 | 窗口调度与热启动 | [`benchmark_manuscript_mixture.m`](experiments/02_Main_8.5_Distance_Sweep/code/benchmark_manuscript_mixture.m) 中的 `replayMixture` |
 | WNLS-LM | [`fun_NLS.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_NLS.m) |
 | Gaussian-MAP 与消融配置 | [`benchmark_manuscript_mixture.m`](experiments/02_Main_8.5_Distance_Sweep/code/benchmark_manuscript_mixture.m) |
@@ -171,7 +171,7 @@ tools/                     # 发布检查及文档工具
 
 [中文实验说明](experiments/19_Response_AE7_Filtering/README_zh-CN.md) | [中文四配置对比](experiments/19_Response_AE7_Filtering/COMPARISON_zh-CN.md) | [中文 27 条件排名](experiments/19_Response_AE7_Filtering/CONDITION_RANKS_zh-CN.md)
 
-[实验 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) 在相同输入及评分帧下，比较无额外滤波、仅输入滤波、仅输出滤波和输入输出同时滤波。MLTO-SW 获得第一名的条件数分别为 27、3、25 和 3（共 27 个条件）。文档列出了全部排名变化及可能的因果滤波滞后影响，不改变正文的无额外滤波主表。[代码](experiments/19_Response_AE7_Filtering/run_experiment.m) | [各条件结果](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [汇总结果](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
+[实验 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) 在相同输入及评分帧下，比较无额外滤波、仅输入滤波、仅输出滤波和输入输出同时滤波。MLSWL 获得第一名的条件数分别为 27、3、25 和 3（共 27 个条件）。文档列出了全部排名变化及可能的因果滤波滞后影响，不改变正文的无额外滤波主表。[代码](experiments/19_Response_AE7_Filtering/run_experiment.m) | [各条件结果](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [汇总结果](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
 
 ## 引用与联系
 

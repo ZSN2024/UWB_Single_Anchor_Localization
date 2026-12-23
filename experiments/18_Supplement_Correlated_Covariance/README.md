@@ -1,6 +1,6 @@
 # Full-Covariance Sensitivity
 
-Run `run_experiment` in this directory with MATLAB R2024b and Statistics and Machine Learning Toolbox. Four seeds and three equicorrelation levels compare diagonal and independently estimated full covariance for framewise WNLS and a sliding-window Gaussian MAP estimator. The existing MLTO-SW mixture model is included as a separate comparator.
+Run `run_experiment` in this directory with MATLAB R2024b and Statistics and Machine Learning Toolbox. Four seeds and three equicorrelation levels compare diagonal and independently estimated full covariance for framewise WNLS and a sliding-window Gaussian MAP estimator. The existing MLSWL mixture model is included as a separate comparator.
 
 Each condition uses 4,000 independent calibration draws and 180 test epochs. Both use synthetic jointly Gaussian range and phase-derived distance errors. Calibration estimates the error mean and covariance, and the mean is subtracted from test observations. This controlled model is not the main mixed-noise generator or an independent hardware calibration. Full covariance enters WNLS through whitening and MAP through an independently implemented joint Gaussian observation term. The window, motion prior, seed and five-sample lag are matched for the windowed comparisons. All methods use the same test observations and scored epochs.
 

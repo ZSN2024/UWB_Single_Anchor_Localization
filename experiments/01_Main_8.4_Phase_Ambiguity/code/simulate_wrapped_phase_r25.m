@@ -84,7 +84,7 @@ for sigma = [0.5,2]
         plot(coarse(compare,1),coarse(compare,2),'.','MarkerSize',4);
         plot(resolvedFit(:,1),resolvedFit(:,2)); axis equal; grid on;
         xlabel('x (cm)'); ylabel('y (cm)'); title('(b) Track in the array plane');
-        legend('Truth','Range only','Resolved + MLTO-SW','Location','best');
+        legend('Truth','Range only','Resolved + MLSWL','Location','best');
     end
 end
 for k = 1:height(summary)

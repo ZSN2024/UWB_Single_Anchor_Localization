@@ -52,7 +52,7 @@ Set Current Folder to this package directory and run `run_all_experiments` to ex
 
 Experiment [19](19_Response_AE7_Filtering/COMPARISON.md) supplements the unfiltered main benchmark with fixed-parameter input and output filtering comparisons. It reports all 27 conditions, all applicable main methods and every ranking change. The main comparison remains unfiltered.
 
-The MLTO-SW core is `code/fun_joint_trajectory.m` in the trajectory experiments. Sliding-window scheduling is implemented by `replayMixture` inside `code/benchmark_manuscript_mixture.m`. See [ALGORITHMS.md](ALGORITHMS.md) for the internal method identifiers, units, and main configuration.
+The MLSWL core is `code/fun_joint_trajectory.m` in the trajectory experiments. Sliding-window scheduling is implemented by `replayMixture` inside `code/benchmark_manuscript_mixture.m`. See [ALGORITHMS.md](ALGORITHMS.md) for the internal method identifiers, units, and main configuration.
 
 ## Input Provenance
 

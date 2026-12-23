@@ -65,7 +65,7 @@ end
 
 function names = display_method(names)
 keys = ["I","II","III","IV","V","VI","VII","VIII","Mixture-slide-window"];
-labels = ["TA-RGA","AH-RGA","TA-LA","AH-LA","PCTOA","TA-AGDOA","AH-AGDOA","PCTOA-GDOA","MLTO-SW"];
+labels = ["TA-RGA","AH-RGA","TA-LA","AH-LA","PCTOA","TA-AGDOA","AH-AGDOA","PCTOA-GDOA","MLSWL"];
 [found,index] = ismember(names,keys);
 names(found) = labels(index(found));
 end

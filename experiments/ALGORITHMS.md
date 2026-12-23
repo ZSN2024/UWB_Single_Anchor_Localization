@@ -1,6 +1,6 @@
 # Algorithms and Main Configuration
 
-## MLTO-SW
+## MLSWL
 
 The core implementation is `code/fun_joint_trajectory.m` in the trajectory experiments. It evaluates exact Euclidean distances from each position to each array element. The phase residual uses the reference-relative path difference `r_1 - r_a` and the phase-derived difference `wavelength * phase / (2*pi)`.
 
@@ -14,7 +14,7 @@ These likelihood parameters are matched to the synthetic noise model. They are n
 
 | Paper name | Internal identifier | Implementation |
 | --- | --- | --- |
-| MLTO-SW | Mixture-slide-window | replayMixture with mixture observations |
+| MLSWL | Mixture-slide-window | replayMixture with mixture observations |
 | Gaussian-MAP | Gaussian-MAP | Matched trajectory solver with Gaussian observations |
 | WNLS-LM | WNLS-LM | fun_NLS.m |
 | TA-RGA | I | fun_I.m |
@@ -26,7 +26,7 @@ These likelihood parameters are matched to the synthetic noise model. They are n
 | AH-AGDOA | VII | fun_VII.m |
 | PCTOA-GDOA | VIII | fun_VIII.m |
 
-Only methods applicable to a given geometry and observation setting are evaluated. Gaussian-MAP shares the motion penalty, window, constraints, and output lag with MLTO-SW. `Mixture-causal` is the zero-lag ablation. Other ablations include Huber observations, no motion penalty, and no modeled range bias.
+Only methods applicable to a given geometry and observation setting are evaluated. Gaussian-MAP shares the motion penalty, window, constraints, and output lag with MLSWL. `Mixture-causal` is the zero-lag ablation. Other ablations include Huber observations, no motion penalty, and no modeled range bias.
 
 ## Phase front end and units
 

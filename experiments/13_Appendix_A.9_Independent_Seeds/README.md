@@ -33,7 +33,7 @@ Additional generated files and the execution diary are written into `output`. Ex
 
 ## Interpretation and checks
 
-`seed_metrics.csv` contains 300 rows for 25 conditions, four seeds and three methods, including Gaussian-MAP. MLTO-SW has a lower position RMSE than Gaussian-MAP in 99 of 100 matched seed-condition pairs. The exception is seed 6212, the known-height triangular trajectory and array 4, where Gaussian-MAP and MLTO-SW obtain 2.073 and 2.080 cm. MLTO-SW has the lowest pooled RMSE in each experiment family for every seed. `Table_12_per_seed.csv` and `Table_12_summary.csv` contain 36 and 9 rows, respectively.
+`seed_metrics.csv` contains 300 rows for 25 conditions, four seeds and three methods, including Gaussian-MAP. MLSWL has a lower position RMSE than Gaussian-MAP in 99 of 100 matched seed-condition pairs. The exception is seed 6212, the known-height triangular trajectory and array 4, where Gaussian-MAP and MLSWL obtain 2.073 and 2.080 cm. MLSWL has the lowest pooled RMSE in each experiment family for every seed. `Table_12_per_seed.csv` and `Table_12_summary.csv` contain 36 and 9 rows, respectively.
 
 Position errors use centimeters. Main localization comparisons apply no additional estimator input or output filtering. Supplied robot MAT files contain processed benchmark observations. Their construction includes phase reconstructed from motion-capture geometry and resampled logged residuals. These results do not independently validate raw online phase acquisition. See the package-level DATA_FORMAT.md for provenance and units.
 

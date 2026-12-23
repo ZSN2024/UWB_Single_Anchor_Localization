@@ -4,14 +4,14 @@ English | [中文](CONDITION_RANKS_zh-CN.md)
 
 All values are position RMSE in cm. Best-method ties use the stored numerical precision.
 
-| Condition | No filter rank | Output-only rank | Input-only rank | Both rank | Best method with both | MLTO-SW with both |
+| Condition | No filter rank | Output-only rank | Input-only rank | Both rank | Best method with both | MLSWL with both |
 |---|---:|---:|---:|---:|---|---:|
 | 10A, recorded, 3 | 1 | 3 | 3 | 3 | WNLS-LM | 69.104 |
 | 10B, recorded, 3 | 1 | 3 | 3 | 3 | TA-LA / TA-AGDOA | 24.638 |
 | 9C, distance, 1 | 1 | 1 | 6 | 6 | PCTOA-GDOA | 18.926 |
-| 9D, circle, 1 | 1 | 1 | 1 | 1 | MLTO-SW | 17.456 |
-| 9D, circle, 2 | 1 | 1 | 1 | 1 | MLTO-SW | 17.412 |
-| 9D, circle, 3 | 1 | 1 | 1 | 1 | MLTO-SW | 17.078 |
+| 9D, circle, 1 | 1 | 1 | 1 | 1 | MLSWL | 17.456 |
+| 9D, circle, 2 | 1 | 1 | 1 | 1 | MLSWL | 17.412 |
+| 9D, circle, 3 | 1 | 1 | 1 | 1 | MLSWL | 17.078 |
 | 9D, circle, 4 | 1 | 1 | 2 | 2 | Gaussian-MAP | 17.738 |
 | 9D, squar, 1 | 1 | 1 | 3 | 3 | WNLS-LM | 17.794 |
 | 9D, squar, 2 | 1 | 1 | 3 | 3 | WNLS-LM | 17.950 |

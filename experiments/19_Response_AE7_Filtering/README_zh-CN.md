@@ -10,15 +10,15 @@
 
 ## 位置 RMSE（cm）
 
-| 评估组 | MLTO-SW 无滤波 | MLTO-SW 输出滤波 | Gaussian-MAP 输出滤波 | WNLS-LM 输出滤波 | 完整覆盖该组的方法中输出滤波后最优结果 |
+| 评估组 | MLSWL 无滤波 | MLSWL 输出滤波 | Gaussian-MAP 输出滤波 | WNLS-LM 输出滤波 | 完整覆盖该组的方法中输出滤波后最优结果 |
 |---|---:|---:|---:|---:|---|
-| 9C 距离扫描 | 4.31 | 4.31 | 5.82 | 21.66 | MLTO-SW 4.31 |
-| 9D 已知高度 | 2.24 | 2.24 | 2.59 | 9.41 | MLTO-SW 2.24 |
-| 9E 自由三维 | 2.58 | 2.58 | 3.09 | 11.16 | MLTO-SW 2.58 |
+| 9C 距离扫描 | 4.31 | 4.31 | 5.82 | 21.66 | MLSWL 4.31 |
+| 9D 已知高度 | 2.24 | 2.24 | 2.59 | 9.41 | MLSWL 2.24 |
+| 9E 自由三维 | 2.58 | 2.58 | 3.09 | 11.16 | MLSWL 2.58 |
 | 10A 地面车 | 15.36 | 42.46 | 42.33 | 41.22 | WNLS-LM 41.22 |
 | 10B 无人机 | 11.69 | 17.96 | 18.61 | 18.68 | TA-LA 与 TA-AGDOA 16.95 |
 
-MLTO-SW 在无额外滤波时获得 27/27 个条件的第一名，输出滤波后为 25/27。全部 25 个仿真条件仍为第一名，两个机器人条件均降至第三名，其中无人机两种并列最优方法分别计数。因此不能据此声称滤波前后排名完全一致。
+MLSWL 在无额外滤波时获得 27/27 个条件的第一名，输出滤波后为 25/27。全部 25 个仿真条件仍为第一名，两个机器人条件均降至第三名，其中无人机两种并列最优方法分别计数。因此不能据此声称滤波前后排名完全一致。
 
 ## 实验协议
 
@@ -30,7 +30,7 @@ MLTO-SW 在无额外滤波时获得 27/27 个条件的第一名，输出滤波�
 ## 文件说明
 
 - `run_experiment.m` 在 `code/compare.m` 返回定位结果后施加输出滤波，后者使用实验 17 的主估计器流程。
-- [逐条件误差](output/matched_rmse.csv)包含 176 行参考、原始和输出滤波 RMSE。I 至 VIII 依次对应 TA-RGA、AH-RGA、TA-LA、AH-LA、PCTOA、TA-AGDOA、AH-AGDOA、PCTOA-GDOA，`Mixture-slide-window` 表示 MLTO-SW。
+- [逐条件误差](output/matched_rmse.csv)包含 176 行参考、原始和输出滤波 RMSE。I 至 VIII 依次对应 TA-RGA、AH-RGA、TA-LA、AH-LA、PCTOA、TA-AGDOA、AH-AGDOA、PCTOA-GDOA，`Mixture-slide-window` 表示 MLSWL。
 - [逐条件排名](output/condition_ranks.csv)包含 27 个条件乘以两种设置。排名为严格更低误差的方法数加一，`BestMethod` 保留并列最优。
 - [汇总误差](output/pooled_rmse.csv)包含 34 行方法与评估组组合，`FullCoverage` 表示该方法是否完整覆盖该组条件。
 - [中文四配置对比](COMPARISON_zh-CN.md)和[中文 27 条件排名](CONDITION_RANKS_zh-CN.md)提供完整对照。

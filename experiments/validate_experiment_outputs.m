@@ -58,7 +58,7 @@ if number==16
     t = readtable(fullfile(output,'R26_Hardware_Error_Tails.csv'),'TextType','string');
     assert(height(t)==12 && all(t.Unavailable==0));
     for experiment = ["10A","10B"]
-        expected = mainMethods(experiment,3); expected(expected=="Mixture-slide-window")="MLTO-SW";
+        expected = mainMethods(experiment,3); expected(expected=="Mixture-slide-window")="MLSWL";
         requireSet(t.Method(t.Experiment==experiment),expected,true);
     end
 end
@@ -140,7 +140,7 @@ if number==18
     assert(height(unique(t(:,{'Seed','Correlation','Method'})))==60);
     requireSet(unique(t.Seed),(7311:7314)',true);
     requireSet(unique(t.Correlation),[0;0.4;0.8],true);
-    requireSet(unique(t.Method),["WNLS-diagonal","WNLS-full","MAP-diagonal","MAP-full","MLTO-SW"],true);
+    requireSet(unique(t.Method),["WNLS-diagonal","WNLS-full","MAP-diagonal","MAP-full","MLSWL"],true);
     calibration = readtable(fullfile(output,'calibration_audit.csv'));
     assert(height(calibration)==12 && all(calibration.CalibrationN==4000) && ...
         all(calibration.TestN==180) && all(calibration.MinEigenvalue>0));

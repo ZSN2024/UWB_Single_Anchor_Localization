@@ -9,7 +9,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9C,distance,1,Median-phase,495,495,491,495
 9C,distance,1,Mixture-fixed,495,495,494,495
 9C,distance,1,Mixture-causal,495,495,493,495
-9C,distance,1,MLTO-SW,495,495,494,495
+9C,distance,1,MLSWL,495,495,494,495
 9C,distance,1,Gaussian-MAP,495,495,494,495
 9C,distance,1,Ablation-Huber,495,495,494,495
 9C,distance,1,Ablation-no-motion,495,495,491,495
@@ -21,7 +21,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,circle,1,Huber-LM,495,495,495,495
 9D,circle,1,Mixture-fixed,495,495,495,495
 9D,circle,1,Mixture-causal,495,495,495,495
-9D,circle,1,MLTO-SW,495,495,495,495
+9D,circle,1,MLSWL,495,495,495,495
 9D,circle,1,Gaussian-MAP,495,495,495,495
 9D,circle,1,Ablation-Huber,495,495,495,495
 9D,circle,1,Ablation-no-motion,495,495,495,495
@@ -33,7 +33,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,circle,2,Huber-LM,495,495,495,495
 9D,circle,2,Mixture-fixed,495,495,495,495
 9D,circle,2,Mixture-causal,495,495,495,495
-9D,circle,2,MLTO-SW,495,495,495,495
+9D,circle,2,MLSWL,495,495,495,495
 9D,circle,2,Gaussian-MAP,495,495,495,495
 9D,circle,2,Ablation-Huber,495,495,495,495
 9D,circle,2,Ablation-no-motion,495,495,495,495
@@ -44,7 +44,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,circle,3,Huber-LM,495,495,495,495
 9D,circle,3,Mixture-fixed,495,495,495,495
 9D,circle,3,Mixture-causal,495,495,495,495
-9D,circle,3,MLTO-SW,495,495,495,495
+9D,circle,3,MLSWL,495,495,495,495
 9D,circle,3,Gaussian-MAP,495,495,495,495
 9D,circle,3,Ablation-Huber,495,495,495,495
 9D,circle,3,Ablation-no-motion,495,495,495,495
@@ -55,7 +55,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,circle,4,Huber-LM,495,495,495,495
 9D,circle,4,Mixture-fixed,495,495,495,495
 9D,circle,4,Mixture-causal,495,495,495,495
-9D,circle,4,MLTO-SW,495,495,495,495
+9D,circle,4,MLSWL,495,495,495,495
 9D,circle,4,Gaussian-MAP,495,495,495,495
 9D,circle,4,Ablation-Huber,495,495,495,495
 9D,circle,4,Ablation-no-motion,495,495,495,495
@@ -67,7 +67,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,squar,1,Huber-LM,395,395,395,395
 9D,squar,1,Mixture-fixed,395,395,395,395
 9D,squar,1,Mixture-causal,395,395,395,395
-9D,squar,1,MLTO-SW,395,395,395,395
+9D,squar,1,MLSWL,395,395,395,395
 9D,squar,1,Gaussian-MAP,395,395,395,395
 9D,squar,1,Ablation-Huber,395,395,395,395
 9D,squar,1,Ablation-no-motion,395,395,395,395
@@ -79,7 +79,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,squar,2,Huber-LM,395,395,395,395
 9D,squar,2,Mixture-fixed,395,395,395,395
 9D,squar,2,Mixture-causal,395,395,395,395
-9D,squar,2,MLTO-SW,395,395,395,395
+9D,squar,2,MLSWL,395,395,395,395
 9D,squar,2,Gaussian-MAP,395,395,395,395
 9D,squar,2,Ablation-Huber,395,395,395,395
 9D,squar,2,Ablation-no-motion,395,395,395,395
@@ -90,7 +90,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,squar,3,Huber-LM,395,395,395,395
 9D,squar,3,Mixture-fixed,395,395,395,395
 9D,squar,3,Mixture-causal,395,395,395,395
-9D,squar,3,MLTO-SW,395,395,395,395
+9D,squar,3,MLSWL,395,395,395,395
 9D,squar,3,Gaussian-MAP,395,395,395,395
 9D,squar,3,Ablation-Huber,395,395,395,395
 9D,squar,3,Ablation-no-motion,395,395,395,395
@@ -101,7 +101,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,squar,4,Huber-LM,395,395,395,395
 9D,squar,4,Mixture-fixed,395,395,395,395
 9D,squar,4,Mixture-causal,395,395,395,395
-9D,squar,4,MLTO-SW,395,395,395,395
+9D,squar,4,MLSWL,395,395,395,395
 9D,squar,4,Gaussian-MAP,395,395,395,395
 9D,squar,4,Ablation-Huber,395,395,395,395
 9D,squar,4,Ablation-no-motion,395,395,395,395
@@ -113,7 +113,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,triangular,1,Huber-LM,295,295,295,295
 9D,triangular,1,Mixture-fixed,295,295,295,295
 9D,triangular,1,Mixture-causal,295,295,295,295
-9D,triangular,1,MLTO-SW,295,295,295,295
+9D,triangular,1,MLSWL,295,295,295,295
 9D,triangular,1,Gaussian-MAP,295,295,295,295
 9D,triangular,1,Ablation-Huber,295,295,295,295
 9D,triangular,1,Ablation-no-motion,295,295,295,295
@@ -125,7 +125,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,triangular,2,Huber-LM,295,295,295,295
 9D,triangular,2,Mixture-fixed,295,295,295,295
 9D,triangular,2,Mixture-causal,295,295,295,295
-9D,triangular,2,MLTO-SW,295,295,295,295
+9D,triangular,2,MLSWL,295,295,295,295
 9D,triangular,2,Gaussian-MAP,295,295,295,295
 9D,triangular,2,Ablation-Huber,295,295,295,295
 9D,triangular,2,Ablation-no-motion,295,295,295,295
@@ -136,7 +136,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,triangular,3,Huber-LM,295,295,295,295
 9D,triangular,3,Mixture-fixed,295,295,295,295
 9D,triangular,3,Mixture-causal,295,295,295,295
-9D,triangular,3,MLTO-SW,295,295,295,295
+9D,triangular,3,MLSWL,295,295,295,295
 9D,triangular,3,Gaussian-MAP,295,295,295,295
 9D,triangular,3,Ablation-Huber,295,295,295,295
 9D,triangular,3,Ablation-no-motion,295,295,295,295
@@ -147,7 +147,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9D,triangular,4,Huber-LM,295,295,295,295
 9D,triangular,4,Mixture-fixed,295,295,295,295
 9D,triangular,4,Mixture-causal,295,295,295,295
-9D,triangular,4,MLTO-SW,295,295,295,295
+9D,triangular,4,MLSWL,295,295,295,295
 9D,triangular,4,Gaussian-MAP,295,295,295,295
 9D,triangular,4,Ablation-Huber,295,295,295,295
 9D,triangular,4,Ablation-no-motion,295,295,295,295
@@ -162,7 +162,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,circle,1,Median-phase,495,495,486,495
 9E,circle,1,Mixture-fixed,495,495,488,495
 9E,circle,1,Mixture-causal,495,495,488,495
-9E,circle,1,MLTO-SW,495,495,487,495
+9E,circle,1,MLSWL,495,495,487,495
 9E,circle,1,Gaussian-MAP,495,495,488,495
 9E,circle,1,Ablation-Huber,495,495,488,495
 9E,circle,1,Ablation-no-motion,495,495,485,495
@@ -177,7 +177,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,circle,2,Median-phase,495,495,488,495
 9E,circle,2,Mixture-fixed,495,495,489,495
 9E,circle,2,Mixture-causal,495,495,490,495
-9E,circle,2,MLTO-SW,495,495,489,495
+9E,circle,2,MLSWL,495,495,489,495
 9E,circle,2,Gaussian-MAP,495,495,490,495
 9E,circle,2,Ablation-Huber,495,495,489,495
 9E,circle,2,Ablation-no-motion,495,495,488,495
@@ -191,7 +191,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,circle,3,Median-phase,495,495,484,495
 9E,circle,3,Mixture-fixed,495,495,484,495
 9E,circle,3,Mixture-causal,495,495,485,495
-9E,circle,3,MLTO-SW,495,495,485,495
+9E,circle,3,MLSWL,495,495,485,495
 9E,circle,3,Gaussian-MAP,495,495,485,495
 9E,circle,3,Ablation-Huber,495,495,485,495
 9E,circle,3,Ablation-no-motion,495,495,484,495
@@ -205,7 +205,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,circle,4,Median-phase,495,495,484,495
 9E,circle,4,Mixture-fixed,495,495,488,495
 9E,circle,4,Mixture-causal,495,495,487,495
-9E,circle,4,MLTO-SW,495,495,487,495
+9E,circle,4,MLSWL,495,495,487,495
 9E,circle,4,Gaussian-MAP,495,495,487,495
 9E,circle,4,Ablation-Huber,495,495,487,495
 9E,circle,4,Ablation-no-motion,495,495,484,495
@@ -220,7 +220,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,squar,1,Median-phase,395,395,395,395
 9E,squar,1,Mixture-fixed,395,395,395,395
 9E,squar,1,Mixture-causal,395,395,395,395
-9E,squar,1,MLTO-SW,395,395,395,395
+9E,squar,1,MLSWL,395,395,395,395
 9E,squar,1,Gaussian-MAP,395,395,395,395
 9E,squar,1,Ablation-Huber,395,395,395,395
 9E,squar,1,Ablation-no-motion,395,395,395,395
@@ -235,7 +235,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,squar,2,Median-phase,395,395,395,395
 9E,squar,2,Mixture-fixed,395,395,395,395
 9E,squar,2,Mixture-causal,395,395,395,395
-9E,squar,2,MLTO-SW,395,395,395,395
+9E,squar,2,MLSWL,395,395,395,395
 9E,squar,2,Gaussian-MAP,395,395,395,395
 9E,squar,2,Ablation-Huber,395,395,395,395
 9E,squar,2,Ablation-no-motion,395,395,395,395
@@ -249,7 +249,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,squar,3,Median-phase,395,395,395,395
 9E,squar,3,Mixture-fixed,395,395,395,395
 9E,squar,3,Mixture-causal,395,395,395,395
-9E,squar,3,MLTO-SW,395,395,395,395
+9E,squar,3,MLSWL,395,395,395,395
 9E,squar,3,Gaussian-MAP,395,395,395,395
 9E,squar,3,Ablation-Huber,395,395,395,395
 9E,squar,3,Ablation-no-motion,395,395,395,395
@@ -263,7 +263,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,squar,4,Median-phase,395,395,395,395
 9E,squar,4,Mixture-fixed,395,395,395,395
 9E,squar,4,Mixture-causal,395,395,395,395
-9E,squar,4,MLTO-SW,395,395,395,395
+9E,squar,4,MLSWL,395,395,395,395
 9E,squar,4,Gaussian-MAP,395,395,395,395
 9E,squar,4,Ablation-Huber,395,395,395,395
 9E,squar,4,Ablation-no-motion,395,395,395,395
@@ -278,7 +278,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,triangular,1,Median-phase,295,295,295,295
 9E,triangular,1,Mixture-fixed,295,295,295,295
 9E,triangular,1,Mixture-causal,295,295,295,295
-9E,triangular,1,MLTO-SW,295,295,295,295
+9E,triangular,1,MLSWL,295,295,295,295
 9E,triangular,1,Gaussian-MAP,295,295,295,295
 9E,triangular,1,Ablation-Huber,295,295,295,295
 9E,triangular,1,Ablation-no-motion,295,295,295,295
@@ -293,7 +293,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,triangular,2,Median-phase,295,295,295,295
 9E,triangular,2,Mixture-fixed,295,295,295,295
 9E,triangular,2,Mixture-causal,295,295,295,295
-9E,triangular,2,MLTO-SW,295,295,295,295
+9E,triangular,2,MLSWL,295,295,295,295
 9E,triangular,2,Gaussian-MAP,295,295,295,295
 9E,triangular,2,Ablation-Huber,295,295,295,295
 9E,triangular,2,Ablation-no-motion,295,295,295,295
@@ -307,7 +307,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,triangular,3,Median-phase,295,295,295,295
 9E,triangular,3,Mixture-fixed,295,295,295,295
 9E,triangular,3,Mixture-causal,295,295,295,295
-9E,triangular,3,MLTO-SW,295,295,295,295
+9E,triangular,3,MLSWL,295,295,295,295
 9E,triangular,3,Gaussian-MAP,295,295,295,295
 9E,triangular,3,Ablation-Huber,295,295,295,295
 9E,triangular,3,Ablation-no-motion,295,295,295,295
@@ -321,7 +321,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 9E,triangular,4,Median-phase,295,295,295,295
 9E,triangular,4,Mixture-fixed,295,295,295,295
 9E,triangular,4,Mixture-causal,295,295,295,295
-9E,triangular,4,MLTO-SW,295,295,295,295
+9E,triangular,4,MLSWL,295,295,295,295
 9E,triangular,4,Gaussian-MAP,295,295,295,295
 9E,triangular,4,Ablation-Huber,295,295,295,295
 9E,triangular,4,Ablation-no-motion,295,295,295,295
@@ -334,7 +334,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 10A,recorded,3,Huber-LM-calibrated,995,995,995,995
 10A,recorded,3,Mixture-fixed,995,995,995,995
 10A,recorded,3,Mixture-causal,995,995,994,995
-10A,recorded,3,MLTO-SW,995,995,995,995
+10A,recorded,3,MLSWL,995,995,995,995
 10A,recorded,3,Gaussian-MAP,995,995,995,995
 10A,recorded,3,Ablation-Huber,995,995,995,995
 10A,recorded,3,Ablation-no-motion,995,995,995,995
@@ -350,7 +350,7 @@ Experiment,Trajectory,Array,Method,PosN,DistN,AzN,ElN
 10B,recorded,3,Huber-LM-calibrated,4115,4115,4115,4115
 10B,recorded,3,Mixture-fixed,4115,4115,4115,4115
 10B,recorded,3,Mixture-causal,4115,4115,4115,4115
-10B,recorded,3,MLTO-SW,4115,4115,4115,4115
+10B,recorded,3,MLSWL,4115,4115,4115,4115
 10B,recorded,3,Gaussian-MAP,4115,4115,4115,4115
 10B,recorded,3,Ablation-Huber,4115,4115,4115,4115
 10B,recorded,3,Ablation-no-motion,4115,4115,4115,4115

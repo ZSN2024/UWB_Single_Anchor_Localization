@@ -10,15 +10,15 @@ Open this folder in MATLAB R2024b with Statistics and Machine Learning Toolbox a
 
 ## Position RMSE (cm)
 
-| Evaluation | MLTO-SW original | MLTO-SW smoothed | Gaussian-MAP smoothed | WNLS-LM smoothed | Lowest smoothed RMSE among methods covering the group |
+| Evaluation | MLSWL original | MLSWL smoothed | Gaussian-MAP smoothed | WNLS-LM smoothed | Lowest smoothed RMSE among methods covering the group |
 |---|---:|---:|---:|---:|---|
-| 9C Distance | 4.31 | 4.31 | 5.82 | 21.66 | MLTO-SW 4.31 |
-| 9D Known height | 2.24 | 2.24 | 2.59 | 9.41 | MLTO-SW 2.24 |
-| 9E Free 3D | 2.58 | 2.58 | 3.09 | 11.16 | MLTO-SW 2.58 |
+| 9C Distance | 4.31 | 4.31 | 5.82 | 21.66 | MLSWL 4.31 |
+| 9D Known height | 2.24 | 2.24 | 2.59 | 9.41 | MLSWL 2.24 |
+| 9E Free 3D | 2.58 | 2.58 | 3.09 | 11.16 | MLSWL 2.58 |
 | 10A Ground vehicle | 15.36 | 42.46 | 42.33 | 41.22 | WNLS-LM 41.22 |
 | 10B UAV | 11.69 | 17.96 | 18.61 | 18.68 | TA-LA and TA-AGDOA 16.95 |
 
-MLTO-SW ranked first in 27/27 original conditions and 25/27 after output smoothing. All 25 simulation wins persisted. Both robot rankings changed: MLTO-SW ranked third on each platform, counting the two tied UAV methods separately. These results do not establish invariance to filtering.
+MLSWL ranked first in 27/27 original conditions and 25/27 after output smoothing. All 25 simulation wins persisted. Both robot rankings changed: MLSWL ranked third on each platform, counting the two tied UAV methods separately. These results do not establish invariance to filtering.
 
 ## Protocol
 
@@ -30,6 +30,6 @@ MLTO-SW ranked first in 27/27 original conditions and 25/27 after output smoothi
 ## Files
 
 - `run_experiment.m` applies smoothing only after `code/compare.m` returns positions. `code/compare.m` uses the main estimator path from experiment 17.
-- `output/matched_rmse.csv`: 176 rows with reference, original and output-smoothed RMSE. Keys I-VIII map to TA-RGA, AH-RGA, TA-LA, AH-LA, PCTOA, TA-AGDOA, AH-AGDOA and PCTOA-GDOA. Mixture-slide-window denotes MLTO-SW.
+- `output/matched_rmse.csv`: 176 rows with reference, original and output-smoothed RMSE. Keys I-VIII map to TA-RGA, AH-RGA, TA-LA, AH-LA, PCTOA, TA-AGDOA, AH-AGDOA and PCTOA-GDOA. Mixture-slide-window denotes MLSWL.
 - `output/condition_ranks.csv`: 27 conditions times two settings. Rank is one plus the number of strictly lower errors. BestMethod includes ties.
 - `output/pooled_rmse.csv`: 34 method-group rows. FullCoverage indicates whether a method covers every condition in its group.

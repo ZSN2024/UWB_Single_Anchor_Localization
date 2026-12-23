@@ -25,7 +25,7 @@ CASES = [
     ("10A", "Ground-vehicle experiment"),
     ("10B", "UAV experiment"),
 ]
-METHODS = [("WNLS-LM", "#7A838C"), ("Gaussian-MAP", "#187F81"), ("MLTO-SW", "#C93C4B")]
+METHODS = [("WNLS-LM", "#7A838C"), ("Gaussian-MAP", "#187F81"), ("MLSWL", "#C93C4B")]
 
 
 def main():
@@ -59,7 +59,7 @@ def main():
         assert len(document) == 1, "Expected a single manuscript setup figure"
         document[0].get_pixmap(matrix=fitz.Matrix(2.5, 2.5), alpha=False).save(ASSETS / "real_robot_setup.png")
     for code, label in CASES:
-        proposed = lookup[(code, "MLTO-SW")]
+        proposed = lookup[(code, "MLSWL")]
         gaussian = lookup[(code, "Gaussian-MAP")]
         print(f"{label}: {proposed:.2f} cm, reduction {100 * (1 - proposed / gaussian):.1f}%")
 

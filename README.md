@@ -2,7 +2,7 @@
 
 # Single-Anchor UWB Localization System Using Planar Array Antenna for Indoor Mobile Robots
 
-**MLTO-SW: mixed-likelihood trajectory optimization with a sliding window**
+**MLSWL: Mixed-Likelihood Sliding-Window Localization**
 
 Shuning Zhang, Liangming Chen, Hong Zhang, Renjing Xu, and Bo Yang
 
@@ -24,13 +24,13 @@ MATLAB R2024b | 19 reproduction and sensitivity experiments | Simulation and rob
 
 A single ultra-wideband (UWB) anchor with a planar antenna array can reduce indoor localization infrastructure. Compact arrays have short baselines, which make some position directions sensitive to measurement error. This project studies joint range and phase-difference localization and provides a reproducible comparison of geometric, linearized, and iterative estimators.
 
-The proposed **MLTO-SW** estimates a trajectory directly from per-element ranges and ambiguity-resolved phase differences. Exact spherical-wave distances connect position to observations. Separate mixture likelihoods model the two observation types, and a robust second-difference motion penalty couples positions within a sliding window.
+The proposed **MLSWL** estimates a trajectory directly from per-element ranges and ambiguity-resolved phase differences. Exact spherical-wave distances connect position to observations. Separate mixture likelihoods model the two observation types, and a robust second-difference motion penalty couples positions within a sliding window.
 
 ### Contributions
 
 - **Array measurement protocol.** The Array Antenna Two-Way Ranging (AATWR) model obtains array observations from one three-packet exchange under reciprocal propagation, comparable array timestamps, and calibrated channel phases. Under those assumptions, the packet count falls from `3n` to `3` for `n` elements. Experiment 11 checks the ideal timing model.
 - **Unified benchmark.** Applicable geometric solvers, linearized least-squares estimators, iterative optimizers, WNLS-LM, and Gaussian-MAP share input observations and scoring frames within each condition. The comparison adds no estimator input or output filtering.
-- **Sliding-window estimator.** MLTO-SW combines distinct range and phase likelihoods with robust motion continuity. Its position RMSE is lowest among the main comparison methods in all 27 evaluated conditions, covering three simulation families and two robot experiments.
+- **Sliding-window estimator.** MLSWL combines distinct range and phase likelihoods with robust motion continuity. Its position RMSE is lowest among the main comparison methods in all 27 evaluated conditions, covering three simulation families and two robot experiments.
 
 ## Method
 
@@ -43,7 +43,7 @@ For position $\boldsymbol p_i$ and element coordinate $\boldsymbol a_a$, the pre
 
 | Method | Observations | Temporal treatment |
 | --- | --- | --- |
-| **MLTO-SW** | Range and resolved phase difference, separate mixture likelihoods | Sliding window with robust motion penalty |
+| **MLSWL** | Range and resolved phase difference, separate mixture likelihoods | Sliding window with robust motion penalty |
 | Gaussian-MAP | Same joint observations, Gaussian observation likelihood | Same window, motion penalty, and output lag |
 | WNLS-LM | Covariance-weighted joint range and phase difference | Independent framewise optimization |
 | Geometric, linearized, and iterative benchmarks | Model-dependent range, phase, or supplied height | Applicable methods are selected per scenario |
@@ -55,12 +55,12 @@ See [algorithm details and internal identifiers](experiments/ALGORITHMS.md) and 
 ## Results
 
 <div align="center">
-<img src="docs/assets/benchmark_rmse.png" alt="Pooled position RMSE of WNLS-LM, Gaussian-MAP, and MLTO-SW across five evaluation families" width="1000">
+<img src="docs/assets/benchmark_rmse.png" alt="Pooled position RMSE of WNLS-LM, Gaussian-MAP, and MLSWL across five evaluation families" width="1000">
 </div>
 
 **Pooled position RMSE in centimeters. Lower is better.** Values pool squared Euclidean position errors across the common scoring frames before taking the square root.
 
-| Evaluation | WNLS-LM | Gaussian-MAP | **MLTO-SW** | Reduction vs. Gaussian-MAP |
+| Evaluation | WNLS-LM | Gaussian-MAP | **MLSWL** | Reduction vs. Gaussian-MAP |
 | --- | ---: | ---: | ---: | ---: |
 | Distance sweep | 21.68 | 5.82 | **4.31** | 26.0% |
 | Known-height simulation | 9.42 | 2.59 | **2.24** | 13.5% |
@@ -88,9 +88,9 @@ The [validation records](experiments/RELEASE_VALIDATION.csv) document independen
 
 ### Supplementary Filtering Comparison (AE7)
 
-[Experiment 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) compares no additional filtering, input-only filtering, output-only filtering and both filters, with fixed parameters and the same scoring frames. MLTO-SW ranks first in 27/27 unfiltered conditions, 25/27 with output filtering, and 3/27 with both filters. The supplement reports all ranking changes and explains the possible effect of causal smoothing delay. These results do not change the unfiltered main tables. [Code](experiments/19_Response_AE7_Filtering/run_experiment.m) | [All-condition results](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [Pooled results](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
+[Experiment 19](experiments/19_Response_AE7_Filtering/COMPARISON.md) compares no additional filtering, input-only filtering, output-only filtering and both filters, with fixed parameters and the same scoring frames. MLSWL ranks first in 27/27 unfiltered conditions, 25/27 with output filtering, and 3/27 with both filters. The supplement reports all ranking changes and explains the possible effect of causal smoothing delay. These results do not change the unfiltered main tables. [Code](experiments/19_Response_AE7_Filtering/run_experiment.m) | [All-condition results](experiments/19_Response_AE7_Filtering/output_four_settings/matched_rmse.csv) | [Pooled results](experiments/19_Response_AE7_Filtering/output_four_settings/pooled_rmse.csv)
 
-Four independent Twister seeds (`6211` through `6214`) additionally cover all 25 main simulation conditions. MLTO-SW has lower position RMSE than WNLS-LM in all 100 paired condition/seed comparisons. Across the four seeds, its pooled RMSE is **4.87 +/- 0.48 cm**, **2.28 +/- 0.05 cm**, and **2.61 +/- 0.05 cm** for the distance sweep, known-height simulation, and free-3D simulation, respectively. These are mean and sample standard deviation across four runs.
+Four independent Twister seeds (`6211` through `6214`) additionally cover all 25 main simulation conditions. MLSWL has lower position RMSE than WNLS-LM in all 100 paired condition/seed comparisons. Across the four seeds, its pooled RMSE is **4.87 +/- 0.48 cm**, **2.28 +/- 0.05 cm**, and **2.61 +/- 0.05 cm** for the distance sweep, known-height simulation, and free-3D simulation, respectively. These are mean and sample standard deviation across four runs.
 
 See [validation records](experiments/RELEASE_VALIDATION.csv), [validation procedure](experiments/VALIDATION.md), and [independent-seed experiment](experiments/13_Appendix_A.9_Independent_Seeds/README.md).
 
@@ -143,7 +143,7 @@ The following paths are inside `experiments/02_Main_8.5_Distance_Sweep/code/`.
 
 | Component | File or function |
 | --- | --- |
-| MLTO-SW objective and optimizer | [`fun_joint_trajectory.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_joint_trajectory.m) |
+| MLSWL objective and optimizer | [`fun_joint_trajectory.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_joint_trajectory.m) |
 | Window scheduling and warm starts | `replayMixture` in [`benchmark_manuscript_mixture.m`](experiments/02_Main_8.5_Distance_Sweep/code/benchmark_manuscript_mixture.m) |
 | WNLS-LM | [`fun_NLS.m`](experiments/02_Main_8.5_Distance_Sweep/code/fun_NLS.m) |
 | Gaussian-MAP and ablations | [`benchmark_manuscript_mixture.m`](experiments/02_Main_8.5_Distance_Sweep/code/benchmark_manuscript_mixture.m) |

@@ -11,7 +11,7 @@ elevation = atan2(delta(:,:,3),hypot(delta(:,:,1),delta(:,:,2)));
 means = [ranges+rangeMean+3*(1-2*elevation/pi),ranges(:,1)-ranges(:,2:end)];
 sigma = [repmat(sqrt(100+(2-pi/2)*64+99),1,4), ...
     repmat(wavelength/360*sqrt(36+0.1*324),1,3)];
-methods = ["WNLS-diagonal","WNLS-full","MAP-diagonal","MAP-full","MLTO-SW"];
+methods = ["WNLS-diagonal","WNLS-full","MAP-diagonal","MAP-full","MLSWL"];
 metrics = table(); audit = table(); diagnostics = table();
 for seed = 7311:7314
     for correlation = [0,0.4,0.8]

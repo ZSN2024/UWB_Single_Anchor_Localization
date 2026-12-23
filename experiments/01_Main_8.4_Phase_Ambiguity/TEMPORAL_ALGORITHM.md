@@ -39,7 +39,7 @@ Unavailable positions, including the final scan without a subsequent arrival, us
 
 ## Matched Comparisons
 
-The benchmark compares principal phases, the earlier independent range-initialized branch selector, and the new temporal hypotheses. All arms share measured ranges and phases, the geometry-based initialization rule, observation model, motion prior, maximum window size, output lag, and range fallback within each condition. Gaussian tests use diagonal inverse-variance weighting in distance units; mixed tests use the MLTO-SW mixture likelihoods. Availability differs according to the branch-selection rules and is exported explicitly.
+The benchmark compares principal phases, the earlier independent range-initialized branch selector, and the new temporal hypotheses. All arms share measured ranges and phases, the geometry-based initialization rule, observation model, motion prior, maximum window size, output lag, and range fallback within each condition. Gaussian tests use diagonal inverse-variance weighting in distance units; mixed tests use the MLSWL mixture likelihoods. Availability differs according to the branch-selection rules and is exported explicitly.
 
 Full-track and unwrapped phase RMSE include every frame and pair. Phase errors are computed relative to one unwrapped geometric reference for every arm. Circular phase error is reported separately and stays unchanged under integer-cycle additions. True geometry is used only to generate observations and to score outputs, never to initialize or select the branches.
 
