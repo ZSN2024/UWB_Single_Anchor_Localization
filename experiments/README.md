@@ -15,6 +15,8 @@ Results and the execution log are written into that folder's `output` directory.
 
 ## Manuscript Order
 
+Use the two-digit experiment ID to locate each folder. Appendix numbers embedded in folder names are retained for path compatibility. The table below and the two CSV indexes use the current manuscript numbering.
+
 | Folder | Manuscript location | Reproduced result |
 | --- | --- | --- |
 | 01 | Section 8.4 | Temporal phase resolution on complete Gaussian and mixed-noise tracks, Figure 6 |
@@ -24,19 +26,20 @@ Results and the execution log are written into that folder's `output` directory.
 | 05 | Section 9.1 | Ground-vehicle experiment, Figure 12 and Table 9 |
 | 06 | Section 9.2 | UAV experiment, Figure 13 and Table 10 |
 | 07 | Section 9.3 | Ablation study, all 30 Table 11 RMSE values |
-| 08 | Appendix A.4 | Joint covariance, Fisher information and CRLB checks |
-| 09 | Appendix A.5 | Known-height supplementary trajectories, Figures 15 and 16 |
-| 10 | Appendix A.6 | Free-3D supplementary trajectories, Figures 17 and 18 |
-| 11 | Appendix A.7 | Ideal AATWR timing simulation, also used in R2-5 and AE5 |
-| 12 | Appendix A.8 | Phase-offset calibration simulation |
+| 08 | Appendix A.6 | Joint covariance, Fisher information and CRLB checks |
+| 09 | Appendix A.10 | Known-height supplementary trajectories, Figures 15 and 16 |
+| 10 | Appendix A.11 | Free-3D supplementary trajectories, Figures 17 and 18 |
+| 11 | Appendix A.1 | Ideal AATWR timing simulation, also used in R2-5 and AE5 |
+| 12 | Appendix A.2 | Phase-offset calibration simulation |
 | 13 | Appendix A.9 | Four independent seeds, Table 12 |
-| 14 | Appendix A.10 | Tail-error statistics, Table 13 |
+| 14 | Appendix A.12 | Tail-error statistics, Table 13 |
 | 15 | R2-1 and detailed comment 1 | Noise-free geometry and finite-baseline checks, Figures R1–R3 |
 | 16 | R2-6 and detailed comment 6 | Logged phase residuals, Figure R4 and hardware-data audit |
 | 17 | AE7 | Pooled RMSE comparison across the five evaluation categories |
 | 18 | Supplement F10 | Independent-calibration full-covariance sensitivity |
+| 19 | AE7 | [Filtering sensitivity across 27 conditions](19_Response_AE7_Filtering/COMPARISON.md) |
 
-Sections 8.6 and 8.7 reproduce every trajectory contributing to their tables. Folders 09 and 10 also reproduce the supplementary plots independently. Diagrams, photographs, static parameter tables and proofs without numerical experiments do not have artificial reproduction scripts. Appendix A.11 contains solver settings already present in the experiment code.
+Sections 8.6 and 8.7 reproduce every trajectory contributing to their tables. Folders 09 and 10 also reproduce the supplementary plots independently. Diagrams, photographs, static parameter tables and proofs without numerical experiments do not have artificial reproduction scripts. Appendix A.7 proves Theorem 3 and has no separate experiment. Appendix A.8 describes the solver settings used in the benchmark code.
 
 ## Verification
 

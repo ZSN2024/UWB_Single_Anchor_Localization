@@ -1,4 +1,4 @@
-# Appendix A.7; R2-5; AE5
+# Appendix A.1; R2-5; AE5
 
 Ideal AATWR timing simulation.
 

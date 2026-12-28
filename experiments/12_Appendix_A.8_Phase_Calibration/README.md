@@ -1,4 +1,4 @@
-# Appendix A.8; R2-6; AE5
+# Appendix A.2; R2-6; AE5
 
 Phase-offset calibration and holdout validation.
 

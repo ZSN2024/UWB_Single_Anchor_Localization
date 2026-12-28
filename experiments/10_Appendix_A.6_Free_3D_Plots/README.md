@@ -1,4 +1,4 @@
-# Appendix A.6
+# Appendix A.11
 
 Figures 17 and 18: free-3D trajectories.
 

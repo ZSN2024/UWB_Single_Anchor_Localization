@@ -135,6 +135,10 @@ To run a selected subset from that same directory, use `run_all_experiments([1 2
 | 07 | Complete component ablation | [Ablation study](experiments/07_Main_9.3_Ablation_Table11/README.md) |
 | 08-14 | Covariance/CRLB, additional trajectories, AATWR, calibration, independent seeds, and tail errors | [Complete experiment index](experiments/EXPERIMENT_INDEX.csv) |
 | 15-17 | Geometry checks, logged phase residuals, and pooled error comparisons | [Evidence mapping](experiments/RESPONSE_TO_EXPERIMENT.csv) |
+| 18 | Full-covariance sensitivity | [Covariance experiment](experiments/18_Supplement_Correlated_Covariance/README.md) |
+| 19 | Filtering sensitivity in 27 conditions | [AE7 comparison](experiments/19_Response_AE7_Filtering/COMPARISON.md) |
+
+Folder names retain the original appendix numbers for compatibility. Use the [manuscript mapping](experiments/README.md#manuscript-order) for the current appendix numbers.
 
 ### Code Entry Points
 

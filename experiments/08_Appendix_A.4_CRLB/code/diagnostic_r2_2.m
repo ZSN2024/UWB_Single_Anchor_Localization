@@ -1,5 +1,5 @@
 function diagnostic_r2_2(output)
-% Reproduce the numerical checks in Appendix A.4. No datasets are needed.
+% Reproduce the numerical checks in Appendix A.6. No datasets are needed.
 previousRng = rng;
 restoreRng = onCleanup(@() rng(previousRng)); %#ok<NASGU>
 rng(3042, 'twister');

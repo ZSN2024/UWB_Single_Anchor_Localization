@@ -1,4 +1,4 @@
-# Appendix A.5
+# Appendix A.10
 
 Figures 15 and 16: known-height trajectories.
 

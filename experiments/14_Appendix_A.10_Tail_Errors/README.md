@@ -1,4 +1,4 @@
-# Appendix A.10
+# Appendix A.12
 
 Table 13: tail errors in the robot experiments.
 

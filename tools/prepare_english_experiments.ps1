@@ -10,8 +10,8 @@ function Write-ReleaseText([string]$Path, [string]$Text) {
 }
 $index = @(Import-Csv -LiteralPath (Join-Path $Source 'EXPERIMENT_INDEX.csv'))
 $results = @(Import-Csv -LiteralPath (Join-Path $Source 'RESULTS_TO_CODE_DATA.csv'))
-$sections = @('Section 8.4','Section 8.5','Section 8.6','Section 8.7','Section 9.1','Section 9.2','Section 9.3','Appendix A.4','Appendix A.5','Appendix A.6','Appendix A.7; R2-5; AE5','Appendix A.8; R2-6; AE5','Appendix A.9; R2-6; AE3','Appendix A.10','R2-1; Detailed Comment 1','R2-6; Detailed Comment 6','AE7')
-$descriptions = @('Figure 6: range-initialized wrapped-phase recovery','Figure 7 and Table 4: distance sweep','Figure 9 and Table 6: known-height simulations','Figure 10 and Table 8: free-3D simulations','Figure 12 and Table 9: ground-vehicle experiment','Figure 13 and Table 10: UAV experiment','Table 11: all 30 ablation RMSE values','Theorem 2: covariance, information, and CRLB checks','Figures 15 and 16: known-height trajectories','Figures 17 and 18: free-3D trajectories','Ideal AATWR timing simulation','Phase-offset calibration and holdout validation','Table 12: independent Twister seeds 6211 through 6214','Table 13: tail errors in the robot experiments','Response Figures R1 through R3: geometry checks','Response Figure R4: logged phase residuals and hardware audit','Pooled RMSE across five evaluation categories')
+$sections = @('Section 8.4','Section 8.5','Section 8.6','Section 8.7','Section 9.1','Section 9.2','Section 9.3','Appendix A.6','Appendix A.10','Appendix A.11','Appendix A.1; R2-5; AE5','Appendix A.2; R2-6; AE5','Appendix A.9; R2-6; AE3','Appendix A.12','R2-1; Detailed Comment 1','R2-6; Detailed Comment 6','AE7','Supplement F10','AE7')
+$descriptions = @('Figure 6: full-track Gaussian and mixed-noise phase resolution','Figure 7 and Table 4: distance sweep','Figure 9 and Table 6: known-height simulations','Figure 10 and Table 8: free-3D simulations','Figure 12 and Table 9: ground-vehicle experiment','Figure 13 and Table 10: UAV experiment','Table 11: all 30 ablation RMSE values','Theorem 2: covariance, information, and CRLB checks','Figures 15 and 16: known-height trajectories','Figures 17 and 18: free-3D trajectories','Ideal AATWR timing simulation','Phase-offset calibration and holdout validation','Table 12: independent Twister seeds 6211 through 6214','Table 13: tail errors in the robot experiments','Response Figures R1 through R3: geometry checks','Response Figure R4: logged phase residuals and hardware audit','Pooled RMSE across five evaluation categories','Independent-calibration full-covariance sensitivity','Matched input/output filtering sensitivity in 27 conditions')
 for ($i=0; $i -lt $index.Count; $i++) {
     $index[$i].Article_or_Response = $sections[$i]
     $index[$i].Result = $descriptions[$i]
@@ -68,7 +68,7 @@ $responses = @(
     [pscustomobject]@{Response='R2-4; Detailed Comment 4; AE1; AE6';ExperimentFolders='02-07,17';Evidence='Joint baselines, main comparison results, and ablations'},
     [pscustomobject]@{Response='R2-5; Detailed Comment 5; AE5';ExperimentFolders='01,11,12';Evidence='Range-initialized phase recovery, AATWR, and calibration'},
     [pscustomobject]@{Response='R2-6; Detailed Comment 6; AE3';ExperimentFolders='12-16';Evidence='Calibration, independent seeds, tail errors, and logged residuals'},
-    [pscustomobject]@{Response='AE7';ExperimentFolders='17';Evidence='Matched-input comparison with no additional estimator filtering'}
+    [pscustomobject]@{Response='AE7';ExperimentFolders='17,19';Evidence='Unfiltered pooled RMSE (17) and filtering sensitivity across 27 conditions (19)'}
 )
 $responses | Export-Csv -LiteralPath (Join-Path $destination 'RESPONSE_TO_EXPERIMENT.csv') -NoTypeInformation -Encoding utf8
 # Translate comments only. Numerical statements and archived inputs remain unchanged.

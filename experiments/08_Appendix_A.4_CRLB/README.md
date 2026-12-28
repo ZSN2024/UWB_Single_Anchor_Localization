@@ -1,4 +1,4 @@
-# Appendix A.4
+# Appendix A.6
 
 Theorem 2: covariance, information, and CRLB checks.
 

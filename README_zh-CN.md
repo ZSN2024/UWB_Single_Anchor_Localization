@@ -131,6 +131,10 @@ run_all_experiments
 | 07 | 完整模块消融 | [消融实验](experiments/07_Main_9.3_Ablation_Table11/README.md) |
 | 08-14 | 协方差与 CRLB、补充轨迹、AATWR、标定、独立种子及尾部误差 | [完整实验索引](experiments/EXPERIMENT_INDEX.csv) |
 | 15-17 | 几何检查、记录相位残差及汇总误差对比 | [支撑材料对应表](experiments/RESPONSE_TO_EXPERIMENT.csv) |
+| 18 | 完整协方差敏感性分析 | [协方差实验](experiments/18_Supplement_Correlated_Covariance/README.md) |
+| 19 | 27 个条件下的滤波敏感性分析 | [AE7 滤波对比](experiments/19_Response_AE7_Filtering/COMPARISON_zh-CN.md) |
+
+为保持路径兼容，文件夹名称保留原附录编号。请按[论文与实验对照表](experiments/README.md#manuscript-order)查阅最新附录编号。
 
 ### 代码入口
 
